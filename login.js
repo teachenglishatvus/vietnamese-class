@@ -1,10 +1,12 @@
 /* Vietnamese classes: Google sign-in on GitHub Pages, page and data from Google Apps Script.
    Same idea as the Little Things That Count Admin loader. Differences:
    - no page data is ever written to this repo or kept in the browser, because it holds names, phone numbers and meeting links;
-   - one repo serves Learner, Teacher and Admin. <body data-page="…"> says which one this is. */
+   - one repo serves Learner, Teacher and Admin. <body data-page="…"> says which one this is;
+   - Learner opens for everyone. Signing in happens inside that page, only to register or to see My Classes. */
 (function () {
   var C = window.VNCLASS, PAGE = document.body.getAttribute('data-page'), API = C.api;
   var NAME = { learner: 'Vietnamese classes', teacher: 'Teacher page', admin: 'Admin page' }[PAGE];
+  var GUEST = PAGE === 'learner';   // the server decides what a guest may read: GH.pages in GhLogin.gs
   var KEY = 'vnclass_auth';   // the three pages share one sign-in
   var $ = function (id) { return document.getElementById(id); };
 
@@ -43,38 +45,49 @@
       document.head.appendChild(s);
     }));
   }
+  var IN_APP = 'Google sign-in does not work inside this app. Tap the menu (⋯), then choose to open in Chrome or Safari.';
+  function googleButton(box, got) {
+    return loadGoogle().then(function () {
+      google.accounts.id.initialize({ client_id: C.clientId, callback: got, auto_select: false });
+      google.accounts.id.disableAutoSelect();
+      box.innerHTML = '';
+      google.accounts.id.renderButton(box, { type: 'standard', theme: 'outline', size: 'large', text: 'signin_with', shape: 'rectangular', logo_alignment: 'left', locale: 'en' });
+    });
+  }
+  /* Answers { email } when signed in, or { email, wrong: true } for an account outside VUS */
+  function signIn(c) {
+    return post({ fn: 'signIn', args: [c && c.credential] }).then(function (d) {
+      if (!d || !d.ok) throw new Error(d && d.error);
+      if (!d.r.wrong) save({ token: d.r.token, exp: d.r.exp, email: d.r.email });
+      return d.r;
+    });
+  }
   function askSignIn(o) {
     o = o || {};
-    if (inApp) return view({ title: 'Open this page in your browser', text: ['Google sign-in does not work inside this app. Tap the menu (⋯), then choose to open in Chrome or Safari.'] });
+    if (inApp) return view({ title: 'Open this page in your browser', text: [IN_APP] });
     var title = o.title || 'Please sign in with your VUS account';
     var text = o.text || ['Choose your ', { b: '@vus.edu.vn' }, ' or ', { b: '@vus-etsc.edu.vn' }, ' account.'];
     view({ title: title, text: text, busy: true });
-    loadGoogle().then(function () {
-      google.accounts.id.initialize({ client_id: C.clientId, callback: gotGoogle, auto_select: false });
-      google.accounts.id.disableAutoSelect();
-      $('gbtn').innerHTML = '';
-      google.accounts.id.renderButton($('gbtn'), { type: 'standard', theme: 'outline', size: 'large', text: 'signin_with', shape: 'rectangular', logo_alignment: 'left', locale: 'en' });
+    googleButton($('gbtn'), gotGoogle).then(function () {
       view({ title: title, text: text, google: true, note: o.note });
     }).catch(failed);
   }
   function gotGoogle(c) {
     view({ title: 'Checking your account', text: ['This takes a few seconds.'], busy: true });
-    post({ fn: 'signIn', args: [c && c.credential] }).then(function (d) {
-      if (!d || !d.ok) throw new Error(d && d.error);
-      if (d.r.wrong) return askSignIn({ title: 'This account cannot be used', text: ['You chose ', { b: d.r.email }, ', which is not a VUS account. Choose your ', { b: '@vus.edu.vn' }, ' or ', { b: '@vus-etsc.edu.vn' }, ' account.'] });
-      save({ token: d.r.token, exp: d.r.exp, email: d.r.email });
+    signIn(c).then(function (r) {
+      if (r.wrong) return askSignIn({ title: 'This account cannot be used', text: ['You chose ', { b: r.email }, ', which is not a VUS account. Choose your ', { b: '@vus.edu.vn' }, ' or ', { b: '@vus-etsc.edu.vn' }, ' account.'] });
       open();
     }).catch(failed);
   }
 
   function open() {
     var me = saved();
-    if (!me) return askSignIn();
+    if (!me && !GUEST) return askSignIn();
     view({ text: ['Loading, please wait…'], busy: true });
     var slow = setTimeout(function () { view({ text: ['Still loading. Google can take a few more seconds.'], busy: true }); }, 6000);
-    post({ fn: 'open', auth: me.token }).then(function (d) {
+    post({ fn: 'open', auth: me ? me.token : '' }).then(function (d) {
       clearTimeout(slow);
-      if (d && d.error === 'reauth') { save(null); return askSignIn(); }
+      if (d && d.error === 'reauth') { save(null); return GUEST && me ? open() : askSignIn(); }
       if (!d || !d.ok) throw new Error(d && d.error);
       if (d.r.denied) { save(null); return askSignIn({ title: 'You cannot open this page', text: [{ b: d.r.email }, ' is not on the list for the ' + NAME + '.'], note: 'Need access? Ask ' + C.help + '. You can also choose another account.' }); }
       show(d.r.html, me);
@@ -84,7 +97,7 @@
   /* The page was written for script.google.com, where google.script.run exists. Here the same calls go through fetch,
      so the page code does not change. */
   function show(html, me) {
-    var auth = me.token;
+    var auth = me ? me.token : '';
     function signOut() { save(null); location.replace(location.pathname); }
     function runner(h) {
       return new Proxy({}, { get: function (_, name) {
@@ -111,6 +124,20 @@
     // "Switch" and "Sign out" on the page open Google's account chooser. Here they sign out of this page only.
     var chooser = /^https:\/\/accounts\.google\.com\/(AccountChooser|Logout|SignOutOptions|signout)/i, realOpen = window.open;
     window.open = function (u) { if (chooser.test(String(u))) { signOut(); return null; } return realOpen.apply(window, arguments); };
+    // The Learner page calls this to draw the Google button in its own box. The visitor stays on the class they were reading.
+    window.VNCLASS_LOGIN = function (box, msg, done) {
+      var say = function (t) { msg.textContent = t || ''; msg.hidden = !t; };
+      if (inApp) { box.hidden = true; return say(IN_APP); }
+      googleButton(box, function (c) {
+        box.hidden = true; say('Checking your account…');
+        signIn(c).then(function (r) {
+          if (r.wrong) { box.hidden = false; return say(r.email + ' is not a VUS account. Please choose another account.'); }
+          auth = saved().token;
+          done(r.email);
+        }).catch(function () { box.hidden = false; say('Sign-in did not finish. Check your connection, then try again.'); });
+      }).catch(function () { say('The Google button could not load. Check your connection, then reload this page.'); });
+    };
+    gsi = null;   // document.open() below drops the listeners of a Google script loaded before it
     var write = function () { document.open(); document.write(html); document.close(); };
     // written before the loader has finished loading, the page would land under the loading screen instead of replacing it
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', write); else write();
