@@ -1,0 +1,15 @@
+@font-face{font-family:'LC-VUS Pro';font-weight:400;font-display:swap;src:url(fonts/vus-pro-Regular.woff2) format('woff2')}
+@font-face{font-family:'LC-VUS Pro';font-weight:600;font-display:swap;src:url(fonts/vus-pro-Medium.woff2) format('woff2')}
+@font-face{font-family:'LC-VUS Pro';font-weight:700 800;font-display:swap;src:url(fonts/vus-pro-Bold.woff2) format('woff2')}
+@font-face{font-family:'LC-VUS Pro';font-weight:900;font-display:swap;src:url(fonts/vus-pro-Black.woff2) format('woff2')}
+html{-webkit-text-size-adjust:100%}
+#boot{font-family:'LC-VUS Pro','Segoe UI',Arial,sans-serif;color:#231F20;min-height:100vh;background:#f6f7fb}
+#boot header{background:#fff;border-bottom:3px solid #F6042E;padding:12px 24px}
+#boot header img{height:48px;width:auto;display:block}
+.wait{max-width:660px;margin:0 auto;padding:56px 24px;color:#5b6270;font-size:16px;text-align:center}
+.spin{width:28px;height:28px;margin:14px auto 0;border:4px solid #d5d9ec;border-top-color:#1A31B7;border-radius:50%;animation:s .9s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+.gbox{min-height:44px}
+button:disabled{cursor:not-allowed!important}
+button[aria-busy=true]{opacity:.75}

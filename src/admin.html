@@ -1,0 +1,684 @@
+<div id="top" style="min-height: 100%; box-sizing: border-box; background: #f6f7fb; color: #231F20; font-family: 'LC-VUS Pro', 'Segoe UI', Arial, sans-serif; font-size: 15px; line-height: 1.45">
+
+<header class="hd" style="background: #ffffff; border-bottom: 3px solid #F6042E; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<img src="{{logo}}" alt="VUS - The English Center" style="height: 48px; width: auto; display: block">
+<h1 style="margin: 0; flex: 1 1 320px; font-family: inherit; font-weight: 900; font-size: 26px; line-height: 1.15; color: #1A31B7">Vietnamese classes - Admin</h1>
+<sc-if value="{{isTabs}}"><button type="button" onClick="{{goCreate}}" style="min-height: 44px; margin-left: auto; padding: 0 20px; background: #1A31B7; color: #ffffff; border: 0; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">+ Create Class</button></sc-if>
+<span class="me" style="font-size: 14px; color: #5b6270; overflow-wrap: anywhere">{{me}}</span>
+<button type="button" class="out" onClick="{{signOut}}" style="min-height: 44px; padding: 0 4px; border: 0; background: none; color: #1A31B7; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: underline">Sign out</button>
+</header>
+
+<main style="max-width: {{mainW}}; margin: 0 auto; padding: 14px 24px 56px; box-sizing: border-box">
+
+<sc-if value="{{isTabs}}">
+<div class="tabs" style="display: flex; align-items: center; gap: 0 28px; border-bottom: 2px solid #e3e6ee">
+<button type="button" onClick="{{goDash}}" aria-current="{{daCur}}" style="flex: none; padding: 12px 2px; margin-bottom: -2px; background: none; border: 0; border-bottom: 3px solid {{daLine}}; font: inherit; font-weight: 800; color: {{daFg}}; cursor: pointer">Dashboard</button>
+<button type="button" onClick="{{goEnroll}}" aria-current="{{enCur}}" style="flex: none; padding: 12px 2px; margin-bottom: -2px; background: none; border: 0; border-bottom: 3px solid {{enLine}}; font: inherit; font-weight: 800; color: {{enFg}}; cursor: pointer">Enrollment Management</button>
+<button type="button" onClick="{{goMonitor}}" aria-current="{{moCur}}" style="flex: none; padding: 12px 2px; margin-bottom: -2px; background: none; border: 0; border-bottom: 3px solid {{moLine}}; font: inherit; font-weight: 800; color: {{moFg}}; cursor: pointer">Class Monitor</button>
+<button type="button" onClick="{{goSettings}}" aria-current="{{stCur}}" style="flex: none; padding: 12px 2px; margin-bottom: -2px; background: none; border: 0; border-bottom: 3px solid {{stLine}}; font: inherit; font-weight: 800; color: {{stFg}}; cursor: pointer">Settings</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isEnroll}}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 20px 0 16px">
+<select aria-label="Year" value="{{year}}" onChange="{{setYear}}" style="height: 44px; padding: 0 12px; border: 1.5px solid #c9cedb; border-radius: 8px; background: #ffffff; font: inherit; color: #231F20">
+<option value="">All years</option><sc-for list="{{years}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for>
+</select>
+<select aria-label="Level" value="{{level}}" onChange="{{setLevel}}" style="height: 44px; padding: 0 12px; border: 1.5px solid #c9cedb; border-radius: 8px; background: #ffffff; font: inherit; color: #231F20">
+<option value="">All levels</option><sc-for list="{{levels}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for>
+</select>
+<select aria-label="Status" value="{{status}}" onChange="{{setStatus}}" style="height: 44px; padding: 0 12px; border: 1.5px solid #c9cedb; border-radius: 8px; background: #ffffff; font: inherit; color: #231F20">
+<option value="">Sent: all</option><option value="waiting">Has waiting</option><option value="no">Not fully sent</option><option value="yes">Sent to teacher</option>
+</select>
+<span style="margin-left: auto; font-size: 14px; color: #5b6270">{{summary}}</span>
+</div>
+
+<sc-if value="{{empty}}">
+<p style="margin: 0; padding: 32px 0; color: #5b6270">No classes match the filters.</p>
+</sc-if>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{groups}}" as="g">
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px">
+<button type="button" onClick="{{g.toggle}}" aria-expanded="{{g.open}}" style="width: 100%; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 18px 20px; background: none; border: 0; border-radius: 12px; font: inherit; color: inherit; text-align: left; cursor: pointer">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1A31B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; transform: {{g.turn}}"><path d="M6 3l5 5-5 5"></path></svg>
+<span style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 17px; font-weight: 800; color: #1A31B7">{{g.heading}}</span>
+<span style="font-size: 14px; color: #5b6270">{{g.sub}}</span>
+</span>
+<span style="font-size: 14px; color: #434a59">{{g.count}}</span>
+<span style="font-size: 13px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: {{g.badgeBg}}; color: {{g.badgeFg}}">{{g.badge}}</span>
+</button>
+
+<sc-if value="{{g.open}}">
+<div style="padding: 0 20px 20px; display: flex; flex-direction: column; gap: 22px">
+<div>
+<h2 style="margin: 0 0 4px; font-size: 15px; font-weight: 800">Waiting for confirmation ({{g.nWait}})</h2>
+<sc-if value="{{g.noWait}}">
+<p style="margin: 0; font-size: 14px; color: #5b6270">Nobody waiting.</p>
+</sc-if>
+<sc-if value="{{g.hasWait}}">
+<div>
+<div style="overflow-x: auto; margin-top: 8px">
+<table class="t" style="width: 100%; min-width: 560px; border: 1px solid #e3e6ee; border-radius: 10px; font-size: 14px">
+<thead><tr>
+<th scope="col" style="width: 6%; padding: 9px 12px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: left"><input type="checkbox" aria-label="Select everyone waiting" checked="{{g.waitAll}}" onChange="{{g.toggleWait}}" style="width: 18px; height: 18px; margin: 0; display: block; accent-color: #1A31B7"></th>
+<th scope="col" style="width: 40%; padding: 9px 12px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: left; color: #5b6270; font-weight: 700">Name</th>
+<th scope="col" style="width: 36%; padding: 9px 12px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: left; color: #5b6270; font-weight: 700">Email</th>
+<th scope="col" style="width: 18%; padding: 9px 12px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: left; color: #5b6270; font-weight: 700">Campus</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{g.waitRows}}" as="r">
+<tr>
+<td style="padding: 9px 12px; border-bottom: 1px solid #edeff5"><input type="checkbox" aria-label="{{r.label}}" checked="{{r.checked}}" onChange="{{r.toggle}}" style="width: 18px; height: 18px; margin: 0; display: block; accent-color: #1A31B7"></td>
+<td style="padding: 9px 12px; border-bottom: 1px solid #edeff5">{{r.name}} <span style="color: #5b6270">({{r.code}})</span></td>
+<td style="padding: 9px 12px; border-bottom: 1px solid #edeff5; color: #5b6270; overflow-wrap: anywhere">{{r.email}}</td>
+<td style="padding: 9px 12px; border-bottom: 1px solid #edeff5">{{r.campus}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px">
+<button type="button" onClick="{{g.confirm}}" style="min-height: 46px; padding: 0 18px; background: #1A31B7; color: #ffffff; border: 2px solid #1A31B7; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Confirm Selected</button>
+<span style="font-size: 14px; color: #5b6270">{{g.waitText}}</span>
+</div>
+</div>
+</sc-if>
+</div>
+<div>
+<h2 style="margin: 0 0 8px; font-size: 15px; font-weight: 800">Confirmed roster ({{g.total}}){{g.dropNote}}</h2>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 560px; border: 1px solid #e3e6ee; border-radius: 10px; font-size: 14px">
+<thead><tr>
+<th scope="col" style="width: 6%; padding: 9px 12px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: left"><input type="checkbox" aria-label="Select all learners" checked="{{g.allChecked}}" onChange="{{g.toggleAll}}" style="width: 18px; height: 18px; margin: 0; display: block; accent-color: #1A31B7"></th>
+<th scope="col" style="width: 45%; padding: 9px 12px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: left; color: #5b6270; font-weight: 700">Name</th>
+<th scope="col" style="width: 35%; padding: 9px 12px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: left; color: #5b6270; font-weight: 700">Email</th>
+<th scope="col" style="width: 14%; padding: 9px 12px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: left; color: #5b6270; font-weight: 700">Sent?</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{g.rows}}" as="r">
+<tr style="background: {{r.rowBg}}; color: {{r.rowFg}}">
+<td style="padding: 9px 12px; border-bottom: 1px solid #edeff5"><input type="checkbox" aria-label="{{r.label}}" checked="{{r.checked}}" onChange="{{r.toggle}}" style="width: 18px; height: 18px; margin: 0; display: block; accent-color: #1A31B7"></td>
+<td style="padding: 9px 12px; border-bottom: 1px solid #edeff5">{{r.name}} <span style="color: #5b6270">({{r.code}})</span></td>
+<td style="padding: 9px 12px; border-bottom: 1px solid #edeff5; color: #5b6270; overflow-wrap: anywhere">{{r.email}}</td>
+<td style="padding: 9px 12px; border-bottom: 1px solid #edeff5; font-weight: 700; color: {{r.sentFg}}">{{r.sentText}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px">
+<button type="button" onClick="{{g.send}}" style="min-height: 46px; padding: 0 18px; background: #1A31B7; color: #ffffff; border: 2px solid #1A31B7; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Send Selected to Teacher</button>
+<button type="button" onClick="{{g.drop}}" style="min-height: 46px; padding: 0 18px; background: #ffffff; color: #434a59; border: 2px solid #c9cedb; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">{{g.dropText}}</button>
+<button type="button" onClick="{{g.remove}}" style="min-height: 46px; padding: 0 18px; background: #ffffff; color: #c40025; border: 2px solid #F6042E; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Remove Selected</button>
+<span style="font-size: 14px; color: #5b6270">{{g.selText}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #edeff5">
+<input type="email" aria-label="VUS email of the learner to add" value="{{g.addMail}}" onChange="{{g.setAdd}}" placeholder="namecode@vus.edu.vn" style="flex: 0 1 280px; min-width: 0; box-sizing: border-box; height: 44px; padding: 0 12px; border: 1.5px solid #c9cedb; border-radius: 9px; background: #ffffff; font: inherit; color: #231F20">
+<button type="button" onClick="{{g.addLearner}}" style="min-height: 44px; padding: 0 14px; background: #ffffff; color: #434a59; border: 1.5px solid #c9cedb; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Add learner</button>
+<span style="font-size: 14px; color: #5b6270">Name, campus and phone come from the teacher list.</span>
+</div>
+</div>
+</div>
+</sc-if>
+</section>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isMonitor}}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 20px 0 16px">
+<button type="button" onClick="{{showRunning}}" aria-pressed="{{isRunning}}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid {{runBd}}; background: {{runBg}}; color: {{runFg}}; font: inherit; font-weight: 800; cursor: pointer">{{runLabel}}</button>
+<button type="button" onClick="{{showEnded}}" aria-pressed="{{isEnded}}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid {{endBd}}; background: {{endBg}}; color: {{endFg}}; font: inherit; font-weight: 800; cursor: pointer">{{endLabel}}</button>
+<span style="margin-left: auto; font-size: 14px; color: #5b6270">{{asOfText}}</span>
+</div>
+
+<sc-if value="{{noRunning}}">
+<p style="margin: 0; padding: 32px 0; color: #5b6270">No classes are currently running.</p>
+</sc-if>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{monitors}}" as="g">
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px">
+<button type="button" onClick="{{g.toggle}}" aria-expanded="{{g.open}}" style="width: 100%; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 18px 20px; background: none; border: 0; border-radius: 12px; font: inherit; color: inherit; text-align: left; cursor: pointer">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1A31B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; transform: {{g.turn}}"><path d="M6 3l5 5-5 5"></path></svg>
+<span style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 17px; font-weight: 800; color: #1A31B7">{{g.heading}}</span>
+<span style="font-size: 14px; color: #5b6270">{{g.sub}}</span>
+</span>
+<span style="font-size: 14px; color: #434a59">{{g.meta}}</span>
+<span style="font-size: 13px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: {{g.badgeBg}}; color: {{g.badgeFg}}">{{g.badge}}</span>
+</button>
+
+<sc-if value="{{g.open}}">
+<div style="padding: 0 20px 20px; display: flex; flex-direction: column; gap: 22px">
+<div>
+<h2 style="margin: 0; font-size: 15px; font-weight: 800">Roster and attendance</h2>
+<p style="margin: 2px 0 10px; font-size: 14px; color: #434a59">{{g.rule}}</p>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 1130px; border: 1px solid #e3e6ee; border-radius: 10px; font-size: 14px">
+<thead><tr>
+<th scope="col" style="width: 20%; padding: 9px 12px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: left; color: #5b6270; font-weight: 700">Name</th>
+<th scope="col" style="width: 9%; padding: 9px 12px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: left; color: #5b6270; font-weight: 700">Campus</th>
+<th scope="col" style="width: 17%; padding: 9px 12px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: left; color: #5b6270; font-weight: 700">Email</th>
+<th scope="col" style="width: 10%; padding: 9px 12px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: left; color: #5b6270; font-weight: 700">Phone</th>
+<th scope="col" style="width: 3%; padding: 9px 10px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: right; color: #5b6270; font-weight: 700"><abbr title="Present" style="text-decoration: none">P</abbr></th>
+<th scope="col" style="width: 3%; padding: 9px 10px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: right; color: #5b6270; font-weight: 700"><abbr title="Late" style="text-decoration: none">L</abbr></th>
+<th scope="col" style="width: 3%; padding: 9px 10px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: right; color: #5b6270; font-weight: 700"><abbr title="Excused absence" style="text-decoration: none">E</abbr></th>
+<th scope="col" style="width: 3%; padding: 9px 10px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: right; color: #5b6270; font-weight: 700"><abbr title="Unexcused absence" style="text-decoration: none">U</abbr></th>
+<th scope="col" style="width: 5%; padding: 9px 12px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: right; color: #5b6270; font-weight: 700; white-space: nowrap">Last session</th>
+<th scope="col" style="width: 5%; padding: 9px 12px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: right; color: #5b6270; font-weight: 700; white-space: nowrap"><abbr title="Sessions with no mark yet" style="text-decoration: none">No mark</abbr></th>
+<th scope="col" style="width: 9%; padding: 9px 12px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; color: #5b6270; font-weight: 700; text-align: right; white-space: nowrap"><abbr title="Present, Late, and a test with a score" style="text-decoration: none">Attended</abbr></th>
+<th scope="col" style="width: 13%; padding: 9px 12px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; color: #5b6270; font-weight: 700; text-align: left">Certificate</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{g.rows}}" as="r">
+<tr style="background: {{r.rowBg}}; color: {{r.rowFg}}">
+<td style="padding: 9px 12px; border-bottom: 1px solid #edeff5">{{r.name}} <span style="color: #5b6270">({{r.code}})</span><sc-if value="{{r.gone}}"> <span style="display: inline-block; font-size: 12px; font-weight: 800; padding: 1px 9px; border-radius: 999px; background: #dfe3ec; color: #434a59; white-space: nowrap">Dropped out</span></sc-if></td>
+<td style="padding: 9px 12px; border-bottom: 1px solid #edeff5">{{r.campus}}</td>
+<td style="padding: 9px 12px; border-bottom: 1px solid #edeff5; color: #5b6270; white-space: nowrap">{{r.email}}</td>
+<td style="padding: 9px 12px; border-bottom: 1px solid #edeff5; white-space: nowrap">{{r.phone}}</td>
+<td style="padding: 9px 10px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums">{{r.p}}</td>
+<td style="padding: 9px 10px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums">{{r.l}}</td>
+<td style="padding: 9px 10px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums">{{r.e}}</td>
+<td style="padding: 9px 10px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums">{{r.u}}</td>
+<td style="padding: 9px 12px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums">{{r.last}}</td>
+<td style="padding: 9px 12px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums; font-weight: {{r.missW}}; color: {{r.missFg}}">{{r.miss}}</td>
+<td style="padding: 9px 12px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap"><strong>{{r.att}}</strong> <span style="color: #5b6270">{{r.pct}}</span></td>
+<td style="padding: 2px 12px; border-bottom: 1px solid #edeff5; white-space: nowrap"><sc-if value="{{r.canSet}}"><button type="button" role="switch" aria-checked="{{r.on}}" aria-label="{{r.swLabel}}" onClick="{{r.flip}}" style="min-height: 34px; display: inline-flex; align-items: center; gap: 8px; padding: 0; background: none; border: 0; font: inherit; font-size: 14px; font-weight: 800; color: {{r.swFg}}; cursor: pointer"><span aria-hidden="true" style="flex: none; width: 42px; height: 24px; padding: 3px; box-sizing: border-box; border-radius: 999px; background: {{r.swBg}}; display: flex"><span class="knob" style="width: 18px; height: 18px; border-radius: 50%; background: #ffffff; transform: {{r.swAt}}"></span></span>{{r.swText}}</button></sc-if><span style="font-size: 13px; font-weight: 700; color: {{r.certFg}}">{{r.certText}}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px">
+<button type="button" onClick="{{g.openClass}}" style="min-height: 44px; padding: 0 16px; background: #ffffff; color: #1A31B7; border: 2px solid #1A31B7; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Schedule, days off and emails</button>
+<sc-if value="{{g.canRemind}}"><button type="button" onClick="{{g.remind}}" style="min-height: 44px; padding: 0 16px; background: #ffffff; color: #1A31B7; border: 2px solid #1A31B7; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">{{g.remindText}}</button></sc-if>
+<sc-if value="{{g.canEnd}}"><button type="button" onClick="{{g.certs}}" style="min-height: 44px; padding: 0 16px; background: #ffffff; color: #1A31B7; border: 2px solid #1A31B7; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Certificates</button> <button type="button" onClick="{{g.endAll}}" style="min-height: 44px; padding: 0 16px; background: #ffffff; color: #1A31B7; border: 2px solid #1A31B7; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">End-of-course emails</button></sc-if>
+<span style="font-size: 14px; color: #5b6270">{{g.classNote}}</span>
+</div>
+</div>
+</sc-if>
+</section>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isDash}}">
+<section aria-label="Period" style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 20px; box-sizing: border-box; min-width: 0; margin-top: 16px; padding: 14px 20px 16px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(46%, 150px), 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700; color: #434a59; min-width: 0">Period<select value="{{dash.period1}}" onChange="{{dash.setPeriod}}" style="height: 44px; padding: 0 12px; border: 1.5px solid #c9cedb; border-radius: 8px; background: #ffffff; font: inherit; color: #231F20; width: 100%; box-sizing: border-box; font-size: 15px; font-weight: 400"><option value="all">All time</option><sc-if value="{{dash.isOwn}}"><option value="own">My own dates</option></sc-if><optgroup label="Year"><sc-for list="{{dash.years}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></optgroup><optgroup label="Term"><sc-for list="{{dash.termList}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></optgroup></select></label>
+<label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700; color: #434a59; min-width: 0">Level<select value="{{dash.level}}" onChange="{{dash.setLevel}}" style="height: 44px; padding: 0 12px; border: 1.5px solid #c9cedb; border-radius: 8px; background: #ffffff; font: inherit; color: #231F20; width: 100%; box-sizing: border-box; font-size: 15px; font-weight: 400"><option value="">All levels</option><sc-for list="{{lvls}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700; color: #434a59; min-width: 0">From<input type="date" value="{{dash.from}}" onChange="{{dash.setFrom}}" style="height: 44px; padding: 0 12px; border: 1.5px solid #c9cedb; border-radius: 8px; background: #ffffff; font: inherit; color: #231F20; width: 100%; box-sizing: border-box; font-size: 15px; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700; color: #434a59; min-width: 0">To<input type="date" value="{{dash.to}}" onChange="{{dash.setTo}}" style="height: 44px; padding: 0 12px; border: 1.5px solid #c9cedb; border-radius: 8px; background: #ffffff; font: inherit; color: #231F20; width: 100%; box-sizing: border-box; font-size: 15px; font-weight: 400"></label>
+</div>
+</section>
+
+<sc-if value="{{dash.empty}}"><section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 20px; box-sizing: border-box; min-width: 0; margin-top: 12px; text-align: center; padding: 44px 20px"><h2 style="margin: 0; font-size: 16px; font-weight: 800">{{dash.emptyHead}}</h2><p style="margin: 4px 0 12px; color: #5b6270">Change the dates or go back to all time.</p><button type="button" onClick="{{dash.goAll}}" style="min-height: 44px; padding: 0 16px; background: #ffffff; color: #1A31B7; border: 2px solid #1A31B7; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Show all time</button></section></sc-if>
+
+<sc-if value="{{dash.has}}">
+<nav aria-label="On this page" class="jump"><div><sc-for list="{{dash.nav}}" as="n"><button type="button" onClick="{{n.go}}" style="flex: none; min-height: 44px; padding: 0; background: none; border: 0; color: #1A31B7; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{n.t}}</button></sc-for></div><span>{{dash.navNote}}</span></nav>
+
+<h2 ref="{{dash.spotTotal}}" style="margin: 0; font-family: inherit; font-size: clamp(20px, 5vw, 24px); line-height: 1.2; font-weight: 900; color: #1A31B7; scroll-margin-top: 60px; margin-top: 14px">Total, {{dash.period}}</h2>
+<p style="margin: 4px 0 0; font-size: 16px; line-height: 1.45; font-weight: 600; max-width: 900px">{{dash.verdict}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px">
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 20px; box-sizing: border-box; min-width: 0; flex: 1 1 440px">
+<h3 style="margin: 0; font-size: 16px; font-weight: 800">Who joined</h3>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 10px; margin-top: 10px">
+<sc-for list="{{dash.joined}}" as="k">
+<div style="display: flex; flex-direction: column"><span style="font-family: inherit; font-size: 38px; line-height: 1.1; font-weight: 900; color: #1A31B7">{{k.v}}</span><span style="font-size: 14px; line-height: 1.25; font-weight: 800">{{k.t}}</span><span style="margin-top: 3px; font-size: 13px; line-height: 1.35; color: #434a59">{{k.a}}</span><span style="font-size: 13px; line-height: 1.35; font-weight: 700; color: {{k.bFg}}">{{k.b}}</span></div>
+</sc-for>
+</div>
+</section>
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 20px; box-sizing: border-box; min-width: 0; flex: 1 1 440px">
+<h3 style="margin: 0; font-size: 16px; font-weight: 800">How it went</h3>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 10px; margin-top: 10px">
+<sc-for list="{{dash.went}}" as="k">
+<div style="display: flex; flex-direction: column"><span style="font-family: inherit; font-size: 38px; line-height: 1.1; font-weight: 900; color: #1A31B7">{{k.v}}</span><span style="font-size: 14px; line-height: 1.25; font-weight: 800">{{k.t}}</span><span style="margin-top: 3px; font-size: 13px; line-height: 1.35; color: #434a59">{{k.a}}</span><span style="font-size: 13px; line-height: 1.35; font-weight: 700; color: {{k.bFg}}">{{k.b}}</span></div>
+</sc-for>
+</div>
+</section>
+</div>
+<p style="margin: 8px 0 0; font-size: 13px; color: #5b6270">{{dash.base}}</p>
+
+<div ref="{{dash.spotTodo}}" style="scroll-margin-top: 60px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; margin-top: 20px">
+<sc-if value="{{dash.hasNow}}"><section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 20px; box-sizing: border-box; min-width: 0; flex: 1 1 460px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 800; font-size: 17px">{{dash.todoHead}}</h2>
+<sc-if value="{{dash.calm}}"><p style="margin: 8px 0 0; color: #434a59">{{dash.calmText}}</p></sc-if>
+<sc-if value="{{dash.nowEnded}}"><ul style="margin: 8px 0 0; padding: 0; list-style: none"><sc-for list="{{dash.todo}}" as="t"><li style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 14px; padding: 9px 0; border-top: 1px solid #edeff5"><span style="flex: 1 1 130px; min-width: 0; line-height: 1.35"><strong style="display: block">{{t.head}}</strong><span style="font-size: 14px; color: #434a59">{{t.body}}</span></span><button type="button" onClick="{{t.go}}" style="flex: none; min-height: 44px; padding: 0 14px; background: #ffffff; color: #1A31B7; border: 1.5px solid #1A31B7; border-radius: 9px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{t.act}}</button></li></sc-for></ul></sc-if>
+<sc-if value="{{dash.hasRemind}}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin: 8px 0"><span style="flex: 1 1 230px; line-height: 1.35"><strong style="display: block">{{dash.nRemind}} learners need a reminder.</strong><span style="font-size: 14px; color: #434a59">They missed the last 2 sessions, or are close to losing the certificate.</span></span><button type="button" onClick="{{dash.remindAll}}" style="min-height: 44px; padding: 0 18px; background: #1A31B7; color: #ffffff; border: 2px solid #1A31B7; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">{{dash.remindText}}</button></div>
+<ul style="margin: 0; padding: 0; list-style: none"><sc-for list="{{dash.remind}}" as="r"><li style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 0; border-top: 1px solid #edeff5"><span style="min-width: 0; line-height: 1.35"><strong>{{r.name}}</strong> <span style="font-size: 13px; color: #5b6270">{{r.cls}}</span><span style="display: block; font-size: 14px; color: #434a59">{{r.why}} <strong style="color: #005448">{{r.sent}}</strong></span></span><button type="button" aria-label="Preview the email" onClick="{{r.open}}" style="flex: none; min-height: 44px; padding: 0 4px; background: none; border: 0; color: #1A31B7; font: inherit; font-size: 14px; font-weight: 700; text-decoration: underline; cursor: pointer">Preview</button></li></sc-for></ul>
+<sc-if value="{{dash.canMore}}"><button type="button" onClick="{{dash.more}}" style="min-height: 44px; padding: 0; background: none; border: 0; color: #1A31B7; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer">{{dash.moreText}}</button></sc-if>
+</sc-if>
+</section></sc-if>
+<sc-if value="{{dash.hasLearn}}"><section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 20px; box-sizing: border-box; min-width: 0; flex: 1 1 460px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 800; font-size: 17px">To decide for the next term</h2>
+<ul style="margin: 8px 0 0; padding: 0; list-style: none"><sc-for list="{{dash.learn}}" as="t"><li style="padding: 12px 0; border-top: 1px solid #edeff5; line-height: 1.4"><strong style="display: block">{{t.head}}</strong><span style="color: #434a59">{{t.body}}</span><span style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-top: 8px; padding: 9px 12px; background: #eef0fb; border-radius: 9px"><span style="flex: 1 1 220px"><strong style="color: #1A31B7">Suggestion:</strong> {{t.tip}}</span><sc-if value="{{t.hasBtn}}"><button type="button" onClick="{{t.go}}" style="min-height: 28px; padding: 0; background: none; border: 0; color: #1A31B7; font: inherit; font-size: 14px; font-weight: 700; text-decoration: underline; cursor: pointer">{{t.act}}</button></sc-if></span></li></sc-for></ul>
+<p style="margin: 4px 0 0; font-size: 13px; color: #5b6270">{{dash.learnNote}}</p>
+</section></sc-if>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px">
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 20px; box-sizing: border-box; min-width: 0; display: {{dash.funOn}}; flex: 1 1 460px">
+<h3 style="margin: 0; font-size: 16px; font-weight: 800">Where learners drop out</h3><p style="margin: 2px 0 0; font-size: 14px; color: #434a59">{{dash.funText}}</p>
+<div style="display: flex; flex-direction: column; gap: 11px; margin-top: 14px"><sc-for list="{{dash.funnel}}" as="f"><div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 0 12px; font-size: 14px; line-height: 1.35"><span><strong>{{f.t}}</strong> <span style="color: {{f.lostFg}}; font-weight: {{f.lostW}}">{{f.lost}}</span></span><span style="flex: none; font-variant-numeric: tabular-nums"><strong>{{f.p}}</strong> <span style="color: #5b6270; display: inline-block; min-width: 30px; text-align: right">{{f.n}}</span></span></div>
+<div aria-hidden="true" style="height: 14px; margin-top: 4px; background: #eef0f6; border-radius: 0 4px 4px 0"><span style="display: block; height: 14px; width: {{f.w}}; background: #1A31B7; border-radius: 0 4px 4px 0"></span></div>
+</div></sc-for></div>
+</section>
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 20px; box-sizing: border-box; min-width: 0; display: {{dash.byOn}}; flex: 1 1 460px">
+<h3 style="margin: 0; font-size: 16px; font-weight: 800">{{dash.byHead}}</h3>
+<div style="margin-top: 8px"><div role="group" aria-label="Show" style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{dash.byTabs}}" as="b"><button type="button" onClick="{{b.go}}" aria-pressed="{{b.on}}" style="min-height: 36px; padding: 0 12px; background: {{b.bg}}; color: {{b.fg}}; border: 1.5px solid {{b.bd}}; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{b.t}}</button></sc-for></div></div>
+<div style="display: flex; flex-direction: column; gap: 9px; margin-top: 14px"><sc-for list="{{dash.byRows}}" as="b"><div title="{{b.tip}}" style="display: grid; grid-template-columns: 86px minmax(0, 1fr) 42px 32px; align-items: center; gap: 10px; font-size: 14px"><span>{{b.t}}</span><span aria-hidden="true" style="position: relative; display: block; height: 16px; background: #eef0f6; border-radius: 0 4px 4px 0"><span style="display: block; height: 16px; width: {{b.w}}; background: {{b.bg}}; border-radius: 0 4px 4px 0"></span><span style="position: absolute; left: {{dash.byAvg}}; top: -4px; width: 2px; height: 24px; background: #231F20"></span></span><strong style="text-align: right; font-variant-numeric: tabular-nums">{{b.p}}</strong><span style="text-align: right; color: #5b6270; font-variant-numeric: tabular-nums">{{b.n}}</span></div></sc-for></div>
+<p style="margin: 12px 0 0; font-size: 13px; color: #5b6270">Share of registrations, then how many there were. {{dash.byNote}}</p>
+</section>
+</div>
+
+<h2 ref="{{dash.spotCompare}}" style="margin: 0; font-family: inherit; font-size: clamp(20px, 5vw, 24px); line-height: 1.2; font-weight: 900; color: #1A31B7; scroll-margin-top: 60px; margin-top: 32px">Compare the terms</h2>
+<p style="margin: 2px 0 0; color: #5b6270">{{dash.cmpNote}}</p>
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 20px; box-sizing: border-box; min-width: 0; margin-top: 12px">
+<div role="group" aria-label="Show" style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{dash.chTabs}}" as="b"><button type="button" onClick="{{b.go}}" aria-pressed="{{b.on}}" style="min-height: 36px; padding: 0 12px; background: {{b.bg}}; color: {{b.fg}}; border: 1.5px solid {{b.bd}}; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{b.t}}</button></sc-for></div>
+<sc-if value="{{dash.chN}}">
+<h3 style="margin: 0; font-size: 16px; font-weight: 800; margin-top: 14px">Learners each term</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 4px; font-size: 14px; color: #434a59"><span style="display: inline-flex; align-items: center; gap: 7px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; background: #1A31B7"></span>New</span><span style="display: inline-flex; align-items: center; gap: 7px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; background: #008385"></span>Returning</span></div>
+<div style="overflow-x: auto; direction: rtl; margin-top: 14px"><div style="direction: ltr; min-width: {{dash.barMin}}">
+<div style="display: grid; grid-template-columns: repeat({{dash.nBars}}, minmax(0, 1fr)); height: 180px; border-bottom: 1px solid #8b92a3">
+<sc-for list="{{dash.bars}}" as="t"><button type="button" title="{{t.tip}}" aria-label="{{t.tip}}" onClick="{{t.go}}" style="height: 180px; padding: 0; border: 0; background: transparent; font: inherit; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; align-items: center"><span style="font-size: 14px; line-height: 20px; font-weight: 700; color: #231F20; font-variant-numeric: tabular-nums">{{t.total}}</span><span style="display: flex; align-items: center; justify-content: center; width: 72%; max-width: 46px; height: calc({{t.retH}} * 0.86); background: rgba(0, 131, 133, {{t.fade}}); color: {{t.ink}}; font-size: 12px; font-weight: 700; border-radius: 4px 4px 0 0">{{t.retN}}</span><span style="display: flex; align-items: center; justify-content: center; width: 72%; max-width: 46px; height: calc({{t.newH}} * 0.86); margin-top: 2px; background: rgba(26, 49, 183, {{t.fade}}); color: {{t.ink}}; font-size: 12px; font-weight: 700">{{t.newN}}</span></button></sc-for>
+</div>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat({{dash.nBars}}, minmax(0, 1fr)); margin-top: 5px; text-align: left; font-size: 12.5px; line-height: 16px; font-variant-numeric: tabular-nums; color: #434a59"><sc-for list="{{dash.bars}}" as="t"><span style="border-left: 1px solid {{t.yl}}; padding-left: 3px; white-space: nowrap; height: {{dash.barFoot}}"><span style="display: block; text-align: center">{{t.mm}}</span><strong style="display: block; font-size: 11px">{{t.yy}}</strong></span></sc-for></div>
+</div></div>
+</sc-if>
+<sc-if value="{{dash.chOk}}">
+<h3 style="margin: 0; font-size: 16px; font-weight: 800; margin-top: 14px">Registrations that reached 80%</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 4px; font-size: 14px; color: #434a59"><span style="display: {{dash.okLine}}"><span aria-hidden="true" style="display: inline-block; width: 18px; height: 0; border-top: 2px solid #231F20; vertical-align: 4px; margin-right: 7px"></span>{{dash.okAvg}}</span></div>
+<div style="overflow-x: auto; direction: rtl; margin-top: 14px"><div style="direction: ltr; min-width: {{dash.barMin}}">
+<div style="position: relative; display: grid; grid-template-columns: repeat({{dash.nBars}}, minmax(0, 1fr)); height: 180px; border-bottom: 1px solid #8b92a3">
+<span aria-hidden="true" style="display: {{dash.okLine}}; position: absolute; left: 0; right: 0; bottom: calc({{dash.okAt}} * 0.88); height: 0; border-top: 2px solid #231F20; pointer-events: none"></span>
+<sc-for list="{{dash.bars}}" as="t"><button type="button" title="{{t.okTip}}" aria-label="{{t.okTip}}" onClick="{{t.go}}" style="position: relative; height: 180px; padding: 0; border: 0; background: transparent; font: inherit; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; align-items: center"><span style="padding: 0 1px; background: #ffffff; font-size: 12px; line-height: 16px; font-weight: 700; color: #231F20; font-variant-numeric: tabular-nums">{{t.ok}}</span><span aria-hidden="true" style="width: 64%; max-width: 40px; height: calc({{t.okH}} * 0.88); background: {{t.okBg}}; border-radius: 4px 4px 0 0"></span></button></sc-for>
+</div>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat({{dash.nBars}}, minmax(0, 1fr)); margin-top: 5px; text-align: left; font-size: 12.5px; line-height: 16px; font-variant-numeric: tabular-nums; color: #434a59"><sc-for list="{{dash.bars}}" as="t"><span style="border-left: 1px solid {{t.yl}}; padding-left: 3px; white-space: nowrap; height: {{dash.barFoot}}"><span style="display: block; text-align: center">{{t.mm}}</span><strong style="display: block; font-size: 11px">{{t.yy}}</strong></span></sc-for></div>
+</div></div>
+</sc-if>
+<sc-if value="{{dash.chBk}}">
+<h3 style="margin: 0; font-size: 16px; font-weight: 800; margin-top: 14px">Learners who came back from the term before</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 4px; font-size: 14px; color: #434a59"><span style="display: {{dash.bkLine}}"><span aria-hidden="true" style="display: inline-block; width: 18px; height: 0; border-top: 2px solid #231F20; vertical-align: 4px; margin-right: 7px"></span>{{dash.bkAvg}}</span></div>
+<div style="overflow-x: auto; direction: rtl; margin-top: 14px"><div style="direction: ltr; min-width: {{dash.barMin}}">
+<div style="position: relative; display: grid; grid-template-columns: repeat({{dash.nBars}}, minmax(0, 1fr)); height: 180px; border-bottom: 1px solid #8b92a3">
+<span aria-hidden="true" style="display: {{dash.bkLine}}; position: absolute; left: 0; right: 0; bottom: calc({{dash.bkAt}} * 0.88); height: 0; border-top: 2px solid #231F20; pointer-events: none"></span>
+<sc-for list="{{dash.bars}}" as="t"><button type="button" title="{{t.bkTip}}" aria-label="{{t.bkTip}}" onClick="{{t.go}}" style="position: relative; height: 180px; padding: 0; border: 0; background: transparent; font: inherit; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; align-items: center"><span style="padding: 0 1px; background: #ffffff; font-size: 12px; line-height: 16px; font-weight: 700; color: #231F20; font-variant-numeric: tabular-nums">{{t.bk}}</span><span aria-hidden="true" style="width: 64%; max-width: 40px; height: calc({{t.bkH}} * 0.88); background: {{t.bkBg}}; border-radius: 4px 4px 0 0"></span></button></sc-for>
+</div>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat({{dash.nBars}}, minmax(0, 1fr)); margin-top: 5px; text-align: left; font-size: 12.5px; line-height: 16px; font-variant-numeric: tabular-nums; color: #434a59"><sc-for list="{{dash.bars}}" as="t"><span style="border-left: 1px solid {{t.yl}}; padding-left: 3px; white-space: nowrap; height: {{dash.barFoot}}"><span style="display: block; text-align: center">{{t.mm}}</span><strong style="display: block; font-size: 11px">{{t.yy}}</strong></span></sc-for></div>
+</div></div>
+</sc-if>
+</section>
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 20px; box-sizing: border-box; min-width: 0; margin-top: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 14px; margin: -6px 0 8px"><h3 style="margin: 0; font-size: 16px; font-weight: 800">All numbers by term</h3><button type="button" onClick="{{dash.copy}}" style="min-height: 44px; padding: 0; background: none; border: 0; color: #1A31B7; font: inherit; font-size: 14px; font-weight: 700; text-decoration: underline; cursor: pointer">Copy for Excel</button></div>
+<div style="overflow-x: auto"><table class="t" style="width: 100%; min-width: 1060px; border: 1px solid #e3e6ee; border-radius: 10px; font-size: 14px">
+<thead><tr><th scope="col" aria-sort="{{dash.h.t.aria}}" style="width: 9%; padding: 0 8px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: left; color: #5b6270; font-weight: 700; vertical-align: bottom; position: sticky; left: 0; z-index: 1; padding-left: 12px"><button type="button" class="sort" onClick="{{dash.h.t.go}}" title="Sort by this column" style="min-height: 44px; padding: 6px 0; background: none; border: 0; font: inherit; font-size: 13px; line-height: 1.25; color: inherit; text-align: left; cursor: pointer">Term{{dash.h.t.mark}}</button></th><th scope="col" aria-sort="{{dash.h.n.aria}}" style="width: 10%; padding: 0 8px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: right; color: #5b6270; font-weight: 700; vertical-align: bottom"><button type="button" class="sort" onClick="{{dash.h.n.go}}" title="Sort by this column" style="min-height: 44px; padding: 6px 0; background: none; border: 0; font: inherit; font-size: 13px; line-height: 1.25; color: inherit; text-align: right; cursor: pointer">Registrations{{dash.h.n.mark}}</button></th><th scope="col" aria-sort="{{dash.h.ok.aria}}" style="width: 10%; padding: 0 8px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: right; color: #5b6270; font-weight: 700; vertical-align: bottom"><button type="button" class="sort" onClick="{{dash.h.ok.go}}" title="Sort by this column" style="min-height: 44px; padding: 6px 0; background: none; border: 0; font: inherit; font-size: 13px; line-height: 1.25; color: inherit; text-align: right; cursor: pointer">Reached 80%{{dash.h.ok.mark}}</button></th><th scope="col" aria-sort="{{dash.h.left.aria}}" style="width: 10%; padding: 0 8px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: right; color: #5b6270; font-weight: 700; vertical-align: bottom"><button type="button" class="sort" onClick="{{dash.h.left.go}}" title="Sort by this column" style="min-height: 44px; padding: 6px 0; background: none; border: 0; font: inherit; font-size: 13px; line-height: 1.25; color: inherit; text-align: right; cursor: pointer">Left early{{dash.h.left.mark}}</button></th><th scope="col" style="width: 21%; padding: 9px 8px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: left; color: #5b6270; font-weight: 700; vertical-align: bottom; padding: 0 16px 13px; font-size: 13px">What happened</th><th scope="col" aria-sort="{{dash.h.rate.aria}}" style="width: 10%; padding: 0 8px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: right; color: #5b6270; font-weight: 700; vertical-align: bottom"><button type="button" class="sort" onClick="{{dash.h.rate.go}}" title="Sort by this column" style="min-height: 44px; padding: 6px 0; background: none; border: 0; font: inherit; font-size: 13px; line-height: 1.25; color: inherit; text-align: right; cursor: pointer">Average attendance{{dash.h.rate.mark}}</button></th><th scope="col" aria-sort="{{dash.h.fresh.aria}}" style="width: 9%; padding: 0 8px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: right; color: #5b6270; font-weight: 700; vertical-align: bottom"><button type="button" class="sort" onClick="{{dash.h.fresh.go}}" title="Sort by this column" style="min-height: 44px; padding: 6px 0; background: none; border: 0; font: inherit; font-size: 13px; line-height: 1.25; color: inherit; text-align: right; cursor: pointer">New learners{{dash.h.fresh.mark}}</button></th><th scope="col" aria-sort="{{dash.h.back.aria}}" style="width: 13%; padding: 0 8px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: right; color: #5b6270; font-weight: 700; vertical-align: bottom"><button type="button" class="sort" onClick="{{dash.h.back.go}}" title="Sort by this column" style="min-height: 44px; padding: 6px 0; background: none; border: 0; font: inherit; font-size: 13px; line-height: 1.25; color: inherit; text-align: right; cursor: pointer">Came back from the term before{{dash.h.back.mark}}</button></th><th scope="col" aria-sort="{{dash.h.classes.aria}}" style="width: 8%; padding: 0 8px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: right; color: #5b6270; font-weight: 700; vertical-align: bottom; padding-right: 12px"><button type="button" class="sort" onClick="{{dash.h.classes.go}}" title="Sort by this column" style="min-height: 44px; padding: 6px 0; background: none; border: 0; font: inherit; font-size: 13px; line-height: 1.25; color: inherit; text-align: right; cursor: pointer">Classes{{dash.h.classes.mark}}</button></th></tr></thead>
+<tbody>
+<tr style="font-weight: 700"><td style="padding: 8px; border-bottom: 1px solid #edeff5; text-align: left; font-variant-numeric: tabular-nums; background: #e4e8fb; color: #1A31B7; position: sticky; left: 0; z-index: 1; padding-left: 12px">Total</td><td style="padding: 8px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums; background: #e4e8fb">{{dash.total.n}}</td><td style="padding: 8px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums; background: #e4e8fb">{{dash.total.ok}}</td><td style="padding: 8px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums; background: #e4e8fb">{{dash.total.left}}</td><td style="padding: 8px; border-bottom: 1px solid #edeff5; text-align: left; font-variant-numeric: tabular-nums; background: #e4e8fb; padding: 8px 16px"><span style="display: flex; height: 24px; border-radius: 5px; overflow: hidden"><sc-for list="{{dash.total.parts}}" as="p"><span title="{{p.tip}}" style="display: {{p.show}}; align-items: center; justify-content: center; width: {{p.w}}; background: {{p.bg}}; color: {{p.fg}}; font-size: 13px; font-weight: 800; box-shadow: inset -2px 0 0 #ffffff">{{p.n}}</span></sc-for></span></td><td style="padding: 8px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums; background: #e4e8fb">{{dash.total.rate}}</td><td style="padding: 8px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums; background: #e4e8fb">{{dash.total.fresh}}</td><td style="padding: 8px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums; background: #e4e8fb">{{dash.total.back}}</td><td style="padding: 8px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums; background: #e4e8fb; padding-right: 12px">{{dash.total.classes}}</td></tr>
+<sc-for list="{{dash.table}}" as="t"><tr><td style="padding: 8px; border-bottom: 1px solid #edeff5; text-align: left; font-variant-numeric: tabular-nums; background: {{t.bg}}; position: sticky; left: 0; z-index: 1; padding-left: 12px"><button type="button" onClick="{{t.go}}" style="min-height: 28px; padding: 0; background: none; border: 0; color: #1A31B7; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer">{{t.name}}</button></td><td style="padding: 8px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums; background: {{t.bg}}">{{t.n}}</td><td style="padding: 8px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums; background: {{t.bg}}"><strong>{{t.ok}}</strong></td><td style="padding: 8px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums; background: {{t.bg}}">{{t.left}}</td><td style="padding: 8px; border-bottom: 1px solid #edeff5; text-align: left; font-variant-numeric: tabular-nums; background: {{t.bg}}; padding: 8px 16px"><sc-if value="{{t.hasBar}}"><span style="display: flex; height: 24px; border-radius: 5px; overflow: hidden"><sc-for list="{{t.parts}}" as="p"><span title="{{p.tip}}" style="display: {{p.show}}; align-items: center; justify-content: center; width: {{p.w}}; background: {{p.bg}}; color: {{p.fg}}; font-size: 13px; font-weight: 800; box-shadow: inset -2px 0 0 #ffffff">{{p.n}}</span></sc-for></span></sc-if><sc-if value="{{t.isGap}}"><span style="font-size: 13px; color: #5b6270">{{t.gapText}}</span></sc-if></td><td style="padding: 8px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums; background: {{t.bg}}">{{t.rate}}</td><td style="padding: 8px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums; background: {{t.bg}}">{{t.fresh}}</td><td style="padding: 8px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums; background: {{t.bg}}">{{t.back}}</td><td style="padding: 8px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums; background: {{t.bg}}; padding-right: 12px">{{t.classes}}</td></tr></sc-for>
+</tbody>
+</table></div>
+<sc-if value="{{dash.longTable}}"><button type="button" onClick="{{dash.flipTable}}" aria-expanded="{{dash.wholeTable}}" style="min-height: 44px; padding: 0; background: none; border: 0; color: #1A31B7; font: inherit; font-size: 14px; font-weight: 700; text-decoration: underline; cursor: pointer">{{dash.tableText}}</button></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 6px; font-size: 13px; color: #434a59"><sc-for list="{{dash.tableLegend}}" as="l"><span style="display: inline-flex; align-items: center; gap: 7px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; background: {{l.bg}}"></span>{{l.t}}</span></sc-for></div>
+<p style="margin: 6px 0 0; font-size: 13px; color: #5b6270">Click a column title to sort. New means no registration in any earlier term, back to 04/2018.</p>
+</section>
+
+<div ref="{{dash.box}}" style="scroll-margin-top: 60px; margin-top: 32px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 20px">
+<div style="flex: 1 1 380px"><h2 style="margin: 0; font-family: inherit; font-size: clamp(20px, 5vw, 24px); line-height: 1.2; font-weight: 900; color: #1A31B7">One term: {{dash.name}}</h2><p style="margin: 2px 0 0; color: #5b6270">{{dash.oneNote}}</p></div>
+<div style="flex: 0 1 380px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700; color: #434a59; min-width: 0">Term<select value="{{dash.one}}" onChange="{{dash.setOne}}" style="height: 44px; padding: 0 12px; border: 1.5px solid #c9cedb; border-radius: 8px; background: #ffffff; font: inherit; color: #231F20; width: 100%; box-sizing: border-box; font-size: 15px; font-weight: 400"><sc-for list="{{dash.oneList}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700; color: #434a59; min-width: 0">Compare with<select value="{{dash.cmp}}" onChange="{{dash.setCmp}}" style="height: 44px; padding: 0 12px; border: 1.5px solid #c9cedb; border-radius: 8px; background: #ffffff; font: inherit; color: #231F20; width: 100%; box-sizing: border-box; font-size: 15px; font-weight: 400"><option value="prev">The term before</option><sc-for list="{{dash.cmpList}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for><option value="none">No comparison</option></select></label>
+</div>
+</div>
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 20px; margin-top: 12px">
+<h3 style="margin: 0; font-size: 16px; font-weight: 800">Results by class</h3>
+<div style="overflow-x: auto; margin-top: 12px"><table class="t" style="width: 100%; min-width: 980px; border: 1px solid #e3e6ee; border-radius: 10px; font-size: 14px">
+<thead><tr><th scope="col" style="width: 20%; padding: 9px 12px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: left; color: #5b6270; font-weight: 700; vertical-align: bottom">Class</th><th scope="col" style="width: 8%; padding: 9px 8px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: right; color: #5b6270; font-weight: 700; vertical-align: bottom">Seats</th><th scope="col" style="width: 9%; padding: 9px 8px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: right; color: #5b6270; font-weight: 700; vertical-align: bottom">Came to session 1</th><th scope="col" style="width: 25%; padding: 9px 12px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: left; color: #5b6270; font-weight: 700; vertical-align: bottom">What happened</th><th scope="col" style="width: 9%; padding: 9px 8px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: right; color: #5b6270; font-weight: 700; vertical-align: bottom">{{dash.okHead}}</th><th scope="col" style="width: 9%; padding: 9px 8px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: right; color: #5b6270; font-weight: 700; vertical-align: bottom">Average attendance</th><th scope="col" style="width: 7%; padding: 9px 8px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: right; color: #5b6270; font-weight: 700; vertical-align: bottom">Final score</th><th scope="col" style="width: 6%; padding: 9px 8px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: right; color: #5b6270; font-weight: 700; vertical-align: bottom"><abbr title="Surveys done, out of everyone in the class" style="text-decoration: none">Survey</abbr></th><th scope="col" style="width: 7%; padding: 9px 10px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: right; color: #5b6270; font-weight: 700; vertical-align: bottom"><abbr title="Certificates given, out of learners who can get one" style="text-decoration: none">Certificate</abbr></th></tr></thead>
+<tbody><sc-for list="{{dash.rows}}" as="r"><tr>
+<td style="padding: 6px 12px; border-bottom: 1px solid #edeff5"><sc-if value="{{r.canOpen}}"><button type="button" onClick="{{r.open}}" style="min-height: 44px; padding: 0 6px; background: none; border: 0; color: #1A31B7; font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; min-height: 24px; padding: 0">{{r.id}}</button></sc-if><sc-if value="{{r.plain}}"><strong>{{r.id}}</strong></sc-if><span style="display: block; font-size: 13px; color: #5b6270">{{r.when}}</span></td>
+<td style="padding: 9px 8px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums">{{r.n}}</td><td style="padding: 9px 8px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums">{{r.first}}</td><td style="padding: 6px 12px; border-bottom: 1px solid #edeff5"><span style="display: flex; height: 24px; border-radius: 5px; overflow: hidden"><sc-for list="{{r.parts}}" as="p"><span title="{{p.tip}}" style="display: {{p.show}}; align-items: center; justify-content: center; width: {{p.w}}; background: {{p.bg}}; color: {{p.fg}}; font-size: 13px; font-weight: 800; box-shadow: inset -2px 0 0 #ffffff">{{p.n}}</span></sc-for></span></td><td style="padding: 9px 8px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums; font-weight: 800">{{r.ok}}</td><td style="padding: 9px 8px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums">{{r.rate}}</td><td style="padding: 9px 8px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums">{{r.score}}</td><td style="padding: 9px 8px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums">{{r.survey}}</td><td style="padding: 9px 10px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums">{{r.cert}}</td>
+</tr></sc-for></tbody>
+</table></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 10px; font-size: 13px; color: #434a59"><sc-for list="{{dash.legend}}" as="l"><span style="display: inline-flex; align-items: center; gap: 7px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; background: {{l.bg}}"></span>{{l.t}}</span></sc-for></div>
+</section>
+
+<sc-if value="{{dash.noAtt}}"><section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 20px; box-sizing: border-box; min-width: 0; margin-top: 12px"><p style="margin: 0">{{dash.noAttText}}</p></section></sc-if>
+
+<div style="display: {{dash.attOn}}; flex-wrap: wrap; gap: 12px; margin-top: 12px">
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 20px; flex: 1 1 420px; min-width: 0; box-sizing: border-box">
+<h3 style="margin: 0; font-size: 16px; font-weight: 800">What happened to the learners</h3>
+<div style="display: flex; flex-direction: column; gap: 14px; margin-top: 16px">
+<sc-for list="{{dash.mix}}" as="b">
+<div><div style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 5px; font-size: 14px"><span style="font-weight: {{b.weight}}">{{b.name}}</span><span style="color: #5b6270">{{b.sub}}</span></div>
+<div style="display: flex; height: 36px; border-radius: 6px; overflow: hidden"><sc-for list="{{b.parts}}" as="p"><span title="{{p.tip}}" style="display: {{p.show}}; align-items: center; justify-content: center; width: {{p.w}}; background: {{p.bg}}; color: {{p.fg}}; font-size: 13px; font-weight: 800; box-shadow: inset -2px 0 0 #ffffff">{{p.n}}</span></sc-for></div></div>
+</sc-for>
+</div>
+<table style="width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="color: #5b6270"><th scope="col" style="padding: 4px 0; text-align: left; font-weight: 700">Result</th><th scope="col" style="padding: 4px 0 4px 10px; text-align: right; font-weight: 700">{{dash.name}}</th><th scope="col" style="padding: 4px 0 4px 10px; text-align: right; font-weight: 700">{{dash.oldText}}</th></tr></thead>
+<tbody><sc-for list="{{dash.legend}}" as="l"><tr><td style="padding: 7px 0; border-top: 1px solid #edeff5"><span style="display: inline-flex; align-items: center; gap: 7px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; background: {{l.bg}}"></span>{{l.t}}</span></td><td style="padding: 7px 0 7px 10px; border-top: 1px solid #edeff5; text-align: right; font-weight: 800; font-variant-numeric: tabular-nums">{{l.a}}</td><td style="padding: 7px 0 7px 10px; border-top: 1px solid #edeff5; text-align: right; color: #5b6270; font-variant-numeric: tabular-nums">{{l.b}}</td></tr></sc-for></tbody>
+</table>
+<p style="margin: 10px 0 0; font-size: 13px; color: #5b6270">{{dash.note1}}</p>
+</section>
+
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 20px; flex: 1 1 520px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column">
+<h3 style="margin: 0; font-size: 16px; font-weight: 800">Learners in class, session by session</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 6px; font-size: 14px; color: #434a59"><span style="display: inline-flex; align-items: center; gap: 7px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; background: #1A31B7"></span>{{dash.name}}</span><sc-if value="{{dash.hasOld}}"><span style="display: inline-flex; align-items: center; gap: 7px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; background: #8b92a3"></span>{{dash.oldText}}</span></sc-if><span style="color: #5b6270">% of registered learners</span></div>
+<div style="flex: 1; display: grid; grid-template-columns: 38px minmax(0, 1fr) 40px; grid-template-rows: minmax(230px, 1fr) auto; gap: 0 8px; margin-top: 18px">
+<div aria-hidden="true" style="display: flex; flex-direction: column; justify-content: space-between; margin: -7px 0; text-align: right; font-size: 12px; line-height: 14px; color: #5b6270; font-variant-numeric: tabular-nums"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
+<div style="position: relative; border-bottom: 1px solid #8b92a3; background-image: linear-gradient(to bottom, #e9ebf2 1px, transparent 1px); background-size: 100% 25%">
+<svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible"><polyline points="{{dash.line.other}}" fill="none" stroke="#8b92a3" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"></polyline><polyline points="{{dash.line.main}}" fill="none" stroke="#1A31B7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></polyline></svg>
+<span aria-hidden="true" style="position: absolute; left: {{dash.line.endX}}; top: {{dash.line.endY}}; width: 10px; height: 10px; margin: -6px 0 0 -6px; border-radius: 50%; background: #1A31B7; border: 2px solid #ffffff"></span>
+<span aria-hidden="true" style="position: absolute; left: {{dash.line.endX}}; top: {{dash.line.endY}}; margin: -9px 0 0 9px; font-size: 13px; line-height: 18px; font-weight: 800; background: #ffffff">{{dash.line.endT}}</span>
+<div style="position: absolute; inset: 0; display: grid; grid-template-columns: repeat(24, minmax(0, 1fr))"><sc-for list="{{dash.line.cols}}" as="c"><button type="button" aria-label="{{c.label}}" onMouseEnter="{{c.show}}" onFocus="{{c.show}}" onClick="{{c.show}}" style="padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; justify-content: center"><span style="width: 1px; height: 100%; background: {{c.bar}}"></span></button></sc-for></div>
+</div><span></span>
+<span></span><div aria-hidden="true" style="display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); margin-top: 6px; text-align: center; font-size: 12px; color: #5b6270; font-variant-numeric: tabular-nums"><sc-for list="{{dash.line.cols}}" as="c"><span>{{c.tick}}</span></sc-for></div><span></span>
+</div>
+<p role="status" style="margin: 10px 0 0; font-size: 13px; color: #5b6270; min-height: 20px; color: #231F20; font-weight: 700">{{dash.line.read}}</p>
+</section>
+</div>
+
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isClass}}">
+<button type="button" onClick="{{k.back}}" style="height: 44px; margin-top: 8px; padding: 0; display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; color: #1A31B7; font: inherit; font-weight: 800; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1A31B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"></path></svg>{{k.backText}}</button>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin: 2px 0 14px">
+<div style="flex: 1 1 420px"><h2 style="margin: 0; font-size: 21px; font-weight: 800; color: #1A31B7">{{k.heading}}</h2><span style="font-size: 14px; color: #5b6270">{{k.sub}}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" onClick="{{k.edit}}" style="min-height: 44px; padding: 0 16px; background: #ffffff; color: #1A31B7; border: 2px solid #1A31B7; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Edit class details</button><button type="button" onClick="{{k.mail}}" style="min-height: 44px; padding: 0 16px; background: #ffffff; color: #1A31B7; border: 2px solid #1A31B7; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">{{k.mailText}}</button><sc-if value="{{k.canEnd}}"><button type="button" onClick="{{k.certs}}" style="min-height: 44px; padding: 0 16px; background: #ffffff; color: #1A31B7; border: 2px solid #1A31B7; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Certificates</button><button type="button" onClick="{{k.endAll}}" style="min-height: 44px; padding: 0 18px; background: #1A31B7; color: #ffffff; border: 2px solid #1A31B7; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">End-of-course emails</button></sc-if></div>
+</div>
+
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px">
+<div><h2 style="margin: 0; font-size: 17px; font-weight: 800">Schedule and course outline</h2><span style="font-size: 14px; color: #5b6270">{{k.count}}</span></div>
+<span style="font-size: 14px; color: #5b6270">{{k.mailed}}</span>
+</div>
+<p style="margin: 6px 0 14px; font-size: 14px; color: #5b6270">Lessons come from the level. Dates come from the first day, the class days, holidays and teacher days off.</p>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 620px; border: 1px solid #e3e6ee; border-radius: 10px; font-size: 14px">
+<thead><tr><th scope="col" style="width: 20%; padding: 9px 12px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: left; color: #5b6270; font-weight: 700; vertical-align: bottom">Date</th><th scope="col" style="width: 10%; padding: 9px 12px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: right; color: #5b6270; font-weight: 700; vertical-align: bottom">Session</th><th scope="col" style="width: 50%; padding: 9px 12px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: left; color: #5b6270; font-weight: 700; vertical-align: bottom">Lesson</th><th scope="col" style="width: 20%; padding: 9px 12px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: left; color: #5b6270; font-weight: 700; vertical-align: bottom">Day off</th></tr></thead>
+<tbody>
+<sc-for list="{{k.rows}}" as="r">
+<tr style="background: {{r.bg}}">
+<td style="padding: 4px 12px; border-bottom: 1px solid #edeff5; white-space: nowrap; font-variant-numeric: tabular-nums">{{r.date}}</td>
+<td style="padding: 4px 12px; border-bottom: 1px solid #edeff5; text-align: right; font-weight: 800; font-variant-numeric: tabular-nums">{{r.no}}</td>
+<td style="padding: 4px 12px; border-bottom: 1px solid #edeff5; height: 40px; font-weight: {{r.weight}}">{{r.topic}}<sc-if value="{{r.isGap}}"><span style="font-weight: 700; color: #434a59">{{r.gap}}</span></sc-if></td>
+<td style="padding: 4px 12px; border-bottom: 1px solid #edeff5"><sc-if value="{{r.canOff}}"><button type="button" aria-label="{{r.offLabel}}" onClick="{{r.off}}" style="min-height: 40px; padding: 0 12px; background: #ffffff; color: #1A31B7; border: 1.5px solid #1A31B7; border-radius: 8px; font: inherit; font-weight: 800; cursor: pointer">Teacher off</button></sc-if><sc-if value="{{r.canUndo}}"><button type="button" aria-label="{{r.undoLabel}}" onClick="{{r.undo}}" style="min-height: 40px; padding: 0 12px; background: #ffffff; color: #434a59; border: 1.5px solid #8b92a3; border-radius: 8px; font: inherit; font-weight: 800; cursor: pointer">Undo day off</button></sc-if><span style="font-size: 13px; color: #5b6270">{{r.state}}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 20px; margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px">
+<div style="flex: 1 1 420px"><h2 style="margin: 0; font-size: 17px; font-weight: 800">Class photo</h2><p style="margin: 2px 0 0; color: #434a59">{{k.photo}}</p></div>
+<sc-if value="{{k.askPhoto}}"><button type="button" onClick="{{k.remind}}" style="min-height: 44px; padding: 0 14px; background: #ffffff; color: #434a59; border: 1.5px solid #c9cedb; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Remind the teacher</button></sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{isSettings}}">
+<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px">
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px">
+<div style="flex: 1 1 440px"><h2 style="margin: 0; font-size: 17px; font-weight: 800">VUS teacher list</h2><p style="margin: 2px 0 0; color: #434a59">{{st.gvText}}</p></div>
+<label style="display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 18px; background: #1A31B7; color: #ffffff; border-radius: 9px; font-weight: 800; cursor: pointer">Upload new list<input type="file" accept=".xlsx,.xls,.csv" aria-label="Upload new teacher list" onChange="{{st.pickGv}}" style="position: absolute; width: 1px; height: 1px; opacity: 0"></label>
+</div>
+<p style="margin: 10px 0 0; font-size: 14px; color: #5b6270">Name, campus and phone in the registration form come from this list. Teachers missing from the new file are marked as left, not deleted, so past classes keep their names.</p>
+<sc-if value="{{st.gvOpen}}">
+<div style="margin-top: 14px; padding: 16px; background: #f6f7fb; border-radius: 10px">
+<strong>{{st.gvFile}}</strong>
+<sc-if value="{{st.gvReady}}"><div style="overflow-x: auto; margin-top: 10px">
+<table class="t" style="width: 100%; min-width: 520px; background: #ffffff; border: 1px solid #e3e6ee; border-radius: 10px; font-size: 14px">
+<thead><tr><th scope="col" style="width: 34%; padding: 9px 12px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: left; color: #5b6270; font-weight: 700; vertical-align: bottom">Change</th><th scope="col" style="width: 14%; padding: 9px 12px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: right; color: #5b6270; font-weight: 700; vertical-align: bottom">Teachers</th><th scope="col" style="width: 52%; padding: 9px 12px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; text-align: left; color: #5b6270; font-weight: 700; vertical-align: bottom">What happens</th></tr></thead>
+<tbody>
+<tr><td style="padding: 9px 12px; border-bottom: 1px solid #edeff5; text-align: left;">New teachers</td><td style="padding: 9px 12px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums">{{st.gvAdded}}</td><td style="padding: 9px 12px; border-bottom: 1px solid #edeff5; text-align: left;">Added to the list</td></tr>
+<tr><td style="padding: 9px 12px; border-bottom: 1px solid #edeff5; text-align: left;">Campus, name or phone changed</td><td style="padding: 9px 12px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums">{{st.gvChanged}}</td><td style="padding: 9px 12px; border-bottom: 1px solid #edeff5; text-align: left;">Updated for new registrations</td></tr>
+<tr><td style="padding: 9px 12px; border-bottom: 1px solid #edeff5; text-align: left;">Not in the new file</td><td style="padding: 9px 12px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums">{{st.gvLeftN}}</td><td style="padding: 9px 12px; border-bottom: 1px solid #edeff5; text-align: left;">Marked as left</td></tr>
+<tr><td style="padding: 9px 12px; border-bottom: 1px solid #edeff5; text-align: left;">Missing VUS email</td><td style="padding: 9px 12px; border-bottom: 1px solid #edeff5; text-align: right; font-variant-numeric: tabular-nums">{{st.gvSkipped}}</td><td style="padding: 9px 12px; border-bottom: 1px solid #edeff5; text-align: left;">Skipped</td></tr>
+</tbody>
+</table>
+</div></sc-if>
+<sc-if value="{{st.gvNote}}"><p role="status" style="margin: 8px 0 0; font-size: 14px; color: {{st.gvBad}}">{{st.gvNote}}</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px"><sc-if value="{{st.gvReady}}"><button type="button" onClick="{{st.saveGv}}" aria-busy="{{st.gvBusy}}" style="min-height: 44px; padding: 0 18px; background: #1A31B7; color: #ffffff; border: 2px solid #1A31B7; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Update teacher list</button></sc-if><button type="button" onClick="{{st.closeGv}}" style="min-height: 44px; padding: 0 14px; background: #ffffff; color: #434a59; border: 1.5px solid #c9cedb; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Cancel</button></div>
+</div>
+</sc-if>
+</section>
+
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px">
+<div style="flex: 1 1 440px"><h2 style="margin: 0; font-size: 17px; font-weight: 800">Past learners</h2><p style="margin: 2px 0 0; color: #434a59">{{st.oldText}}</p></div>
+</div>
+<p style="margin: 10px 0 0; font-size: 14px; color: #5b6270">New learners appear in Enrollment Management as soon as they register.</p>
+</section>
+
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px">
+<div style="flex: 1 1 440px"><h2 style="margin: 0; font-size: 17px; font-weight: 800">Lessons by level</h2><p style="margin: 2px 0 0; color: #434a59">{{st.lesText}}</p></div>
+<button type="button" onClick="{{st.lesToggle}}" aria-expanded="{{st.lesOpen}}" style="min-height: 44px; padding: 0 16px; background: #ffffff; color: #1A31B7; border: 2px solid #1A31B7; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">{{st.lesBtn}}</button>
+</div>
+<p style="margin: 10px 0 0; font-size: 14px; color: #5b6270">Typed once. Every class of that level gets these lessons, with its own dates.</p>
+<sc-if value="{{st.lesOpen}}">
+<div class="f" style="margin-top: 14px; padding: 16px; background: #f6f7fb; border-radius: 10px; display: flex; flex-direction: column; gap: 14px">
+<div style="max-width: 240px"><label for="lsl">Level</label><select id="lsl" value="{{st.lesLevel}}" onChange="{{st.setLes}}"><sc-for list="{{st.lesLevels}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></div>
+<div><label for="lst">One lesson per line, in order ({{st.lesCount}})</label><textarea id="lst" rows="24" value="{{st.lesDraft}}" onChange="{{st.setDraft}}" style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1.5px solid #c9cedb; border-radius: 9px; background: #ffffff; font: inherit; line-height: 1.6; color: #231F20"></textarea><p style="margin: 6px 0 0; font-size: 13px; color: #5b6270">You can paste the column from Excel. A line with TEST gets a score from 0 to 10.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" onClick="{{st.saveLes}}" style="min-height: 44px; padding: 0 18px; background: #1A31B7; color: #ffffff; border: 2px solid #1A31B7; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Save lessons</button><button type="button" onClick="{{st.lesToggle}}" style="min-height: 44px; padding: 0 14px; background: #ffffff; color: #434a59; border: 1.5px solid #c9cedb; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Cancel</button></div>
+</div>
+</sc-if>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 12px">
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 20px"><h2 style="margin: 0; font-size: 17px; font-weight: 800">Holidays</h2><p style="margin: 2px 0 0; font-size: 14px; color: #5b6270">Every class skips these dates.</p>
+<div style="display: flex; flex-direction: column; margin-top: 10px">
+<sc-for list="{{st.days}}" as="x"><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; border-top: 1px solid #edeff5"><span style="overflow-wrap: anywhere">{{x.text}} <span style="color: #5b6270">{{x.note}}</span></span><button type="button" aria-label="{{x.label}}" onClick="{{x.remove}}" style="min-height: 40px; padding: 0 10px; background: none; border: 0; color: #b00020; font: inherit; font-weight: 800; cursor: pointer">Remove</button></div></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px"><input type="date" aria-label="Holiday date" value="{{st.newDay}}" onChange="{{st.setDay}}" style="flex: 1 1 200px; min-width: 0; box-sizing: border-box; height: 44px; padding: 0 12px; border: 1.5px solid #c9cedb; border-radius: 9px; background: #ffffff; font: inherit; color: #231F20"><button type="button" onClick="{{st.addDay}}" style="min-height: 44px; padding: 0 16px; background: #ffffff; color: #1A31B7; border: 2px solid #1A31B7; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Add</button></div></section>
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 20px"><h2 style="margin: 0; font-size: 17px; font-weight: 800">Campuses</h2><p style="margin: 2px 0 0; font-size: 14px; color: #5b6270">{{st.campusText}}</p>
+<div style="display: flex; flex-direction: column; margin-top: 10px">
+<sc-for list="{{st.campus}}" as="x"><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; border-top: 1px solid #edeff5"><span style="overflow-wrap: anywhere">{{x.text}} <span style="color: #5b6270">{{x.note}}</span></span><button type="button" aria-label="{{x.label}}" onClick="{{x.remove}}" style="min-height: 40px; padding: 0 10px; background: none; border: 0; color: #1A31B7; font: inherit; font-weight: 800; cursor: pointer">Add name</button></div></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px"><input aria-label="Campus code and name" value="{{st.newCampus}}" onChange="{{st.setCampus}}" placeholder="HCM_XX, Ho Chi Minh - Street name" style="flex: 1 1 200px; min-width: 0; box-sizing: border-box; height: 44px; padding: 0 12px; border: 1.5px solid #c9cedb; border-radius: 9px; background: #ffffff; font: inherit; color: #231F20"><button type="button" onClick="{{st.addCampus}}" style="min-height: 44px; padding: 0 16px; background: #ffffff; color: #1A31B7; border: 2px solid #1A31B7; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Add</button></div></section>
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 20px"><h2 style="margin: 0; font-size: 17px; font-weight: 800">Admins</h2>
+<div style="display: flex; flex-direction: column; margin-top: 10px">
+<sc-for list="{{st.admins}}" as="x"><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; border-top: 1px solid #edeff5"><span style="overflow-wrap: anywhere">{{x.text}} <span style="color: #5b6270">{{x.note}}</span></span><button type="button" aria-label="{{x.label}}" onClick="{{x.remove}}" style="min-height: 40px; padding: 0 10px; background: none; border: 0; color: #b00020; font: inherit; font-weight: 800; cursor: pointer">Remove</button></div></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px"><input type="email" aria-label="Admin email" value="{{st.newAdmin}}" onChange="{{st.setAdmin}}" placeholder="name@vus-etsc.edu.vn" style="flex: 1 1 200px; min-width: 0; box-sizing: border-box; height: 44px; padding: 0 12px; border: 1.5px solid #c9cedb; border-radius: 9px; background: #ffffff; font: inherit; color: #231F20"><button type="button" onClick="{{st.addAdmin}}" style="min-height: 44px; padding: 0 16px; background: #ffffff; color: #1A31B7; border: 2px solid #1A31B7; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Add</button></div></section>
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 20px"><h2 style="margin: 0; font-size: 17px; font-weight: 800">Vietnamese teachers</h2>
+<div style="display: flex; flex-direction: column; margin-top: 10px">
+<sc-for list="{{st.teachers}}" as="x"><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; border-top: 1px solid #edeff5"><span style="overflow-wrap: anywhere">{{x.text}} <span style="color: #5b6270">{{x.note}}</span></span><button type="button" aria-label="{{x.label}}" onClick="{{x.remove}}" style="min-height: 40px; padding: 0 10px; background: none; border: 0; color: #b00020; font: inherit; font-weight: 800; cursor: pointer">Remove</button></div></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px"><input type="email" aria-label="Teacher email" value="{{st.newTeacher}}" onChange="{{st.setTeacherMail}}" placeholder="name@vus.edu.vn" style="flex: 1 1 200px; min-width: 0; box-sizing: border-box; height: 44px; padding: 0 12px; border: 1.5px solid #c9cedb; border-radius: 9px; background: #ffffff; font: inherit; color: #231F20"><button type="button" onClick="{{st.addTeacher}}" style="min-height: 44px; padding: 0 16px; background: #ffffff; color: #1A31B7; border: 2px solid #1A31B7; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Add</button></div></section>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isCreate}}">
+<button type="button" onClick="{{f.back}}" style="height: 44px; padding: 0; display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; color: #1A31B7; font: inherit; font-weight: 800; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1A31B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"></path></svg>Back</button>
+<h2 style="margin: 4px 0 18px; font-family: inherit; font-weight: 900; font-size: 30px; line-height: 1.15; color: #1A31B7">{{f.title}}</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px">
+<form class="f" onSubmit="{{submit}}" noValidate="{{ true }}" style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px">
+<div><label for="lv">Level *</label><select id="lv" value="{{f.level}}" disabled="{{f.isEdit}}" onChange="{{f.setLevel}}"><sc-for list="{{lessonLevels}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><sc-if value="{{f.isEdit}}"><p style="margin: 6px 0 0; font-size: 13px; color: #5b6270">The class ID holds the level, so it stays the same.</p></sc-if></div>
+<div><label for="gr">Group *</label><input id="gr" value="{{f.group}}" onChange="{{f.setGroup}}" placeholder="Group 1"></div>
+</div>
+<div><label for="kh">Course name *</label><input id="kh" value="{{f.course}}" onChange="{{f.setCourse}}" placeholder="Vietnamese Class Level 1"></div>
+<fieldset style="margin: 0; padding: 0; border: 0"><legend style="padding: 0; margin-bottom: 6px; font-size: 14px; font-weight: 800">Class days *</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{f.dayBtns}}" as="d"><button type="button" onClick="{{d.flip}}" aria-pressed="{{d.on}}" style="min-width: 56px; min-height: 44px; padding: 0 12px; border: 1.5px solid {{d.line}}; border-radius: 9px; background: {{d.bg}}; color: {{d.fg}}; font: inherit; font-weight: 800; cursor: pointer">{{d.name}}</button></sc-for></div></fieldset>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px">
+<div><label for="bd">First day *</label><input id="bd" type="date" value="{{f.start}}" onChange="{{f.setStart}}"><p style="margin: 6px 0 0; font-size: 13px; color: #5b6270">{{f.closeText}}</p></div>
+<div><label for="ed">Last day *</label><input id="ed" type="date" value="{{f.end}}" onChange="{{f.setEnd}}"><p style="margin: 6px 0 0; font-size: 13px; color: #5b6270">{{f.endHint}}</p></div>
+</div>
+<sc-if value="{{f.fits}}"><p role="status" style="margin: 0; padding: 12px 14px; background: #eef0fb; border-radius: 9px; color: #12227f">{{f.okLine}}</p></sc-if>
+<sc-if value="{{f.bad}}"><div role="status" style="padding: 12px 14px; background: #ffe1e6; border-radius: 9px; color: #7d0018; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px"><span style="flex: 1 1 260px">{{f.fitText}}</span><button type="button" onClick="{{f.useEnd}}" style="min-height: 44px; padding: 0 14px; background: #ffffff; color: #434a59; border: 1.5px solid #c9cedb; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">{{f.useText}}</button></div></sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px">
+<div><label for="tf">Starts at *</label><input id="tf" type="time" value="{{f.from}}" onChange="{{f.setFrom}}"></div>
+<div><label for="tt">Ends at *</label><input id="tt" type="time" value="{{f.to}}" onChange="{{f.setTo}}"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px">
+<div><label for="mn">Minimum learners</label><input id="mn" type="number" value="{{f.min}}" onChange="{{f.setMin}}"></div>
+<div><label for="mx">Maximum learners</label><input id="mx" type="number" value="{{f.max}}" onChange="{{f.setMax}}"></div>
+</div>
+
+<div><label for="gv">Teacher emails *</label><input id="gv" type="text" inputmode="email" value="{{f.teacher}}" onChange="{{f.setTeacher}}" placeholder="name@vus.edu.vn, name2@vus.edu.vn"><p style="margin: 6px 0 0; font-size: 13px; color: #5b6270">They see the class in the Teacher view and get the schedule by email. Separate emails with a comma.</p></div>
+<div><label for="ml">Teams invitation</label><textarea id="ml" rows="3" value="{{f.meeting}}" onChange="{{f.setMeeting}}" placeholder="Paste the whole invitation" style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1.5px solid #c9cedb; border-radius: 9px; font: inherit; color: #231F20"></textarea><p style="margin: 6px 0 0; font-size: 13px; color: #5b6270">{{f.linkText}}</p></div>
+<div><label for="gc">Note</label><input id="gc" value="{{f.note}}" onChange="{{f.setNote}}" placeholder="Optional"></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+<button type="submit" aria-busy="{{f.saving}}" style="min-height: 48px; padding: 0 24px; background: #1A31B7; color: #ffffff; border: 0; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">{{f.okText}}</button>
+<p role="status" style="margin: 0; flex: 1 1 260px; font-weight: 700; color: #b00020">{{f.msg}}</p>
+</div>
+</form>
+
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<aside style="box-sizing: border-box; background: #1A31B7; color: #ffffff; border-radius: 12px; padding: 24px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 700">{{f.idTitle}}</h3>
+<p style="margin: 4px 0 16px; font-size: 32px; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums">{{f.newId}}</p>
+<dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 15px">
+<dt style="font-weight: 800">VN</dt><dd style="margin: 0">Vietnamese</dd>
+<dt style="font-weight: 800">{{f.pLevel}}</dt><dd style="margin: 0">Level</dd>
+<dt style="font-weight: 800">{{f.pYear}}</dt><dd style="margin: 0">Year</dd>
+<dt style="font-weight: 800">{{f.pMonth}}</dt><dd style="margin: 0">Start month</dd>
+<dt style="font-weight: 800">{{f.pSeq}}</dt><dd style="margin: 0">Class number in that month</dd>
+</dl>
+</aside>
+<section aria-labelledby="otl" style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 20px">
+<h3 id="otl" style="margin: 0; font-size: 17px; font-weight: 800">{{f.outTitle}}</h3>
+<p style="margin: 2px 0 10px; font-size: 14px; color: #5b6270">{{f.outNote}}</p>
+<ol style="margin: 0; padding: 0; list-style: none; font-size: 14px"><sc-for list="{{f.outRows}}" as="o"><li style="display: grid; grid-template-columns: 78px 1fr; gap: 10px; padding: 5px 0; border-top: 1px solid #edeff5; color: {{o.fg}}"><span style=" font-variant-numeric: tabular-nums">{{o.date}}</span><span style="font-weight: {{o.weight}}">{{o.text}}</span></li></sc-for></ol>
+</section>
+</div>
+</div>
+</sc-if>
+</main>
+
+<sc-if value="{{em.open}}">
+<div style="position: fixed; inset: 0; z-index: 9; background: rgba(16, 22, 48, 0.5); display: flex; align-items: center; justify-content: center; padding: 20px">
+<div role="dialog" aria-modal="true" aria-labelledby="emt" style="width: 100%; max-width: 680px; max-height: 100%; box-sizing: border-box; background: #ffffff; border-radius: 14px; display: flex; flex-direction: column; overflow: hidden">
+<div class="f" style="padding: 24px 24px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px">
+<h2 id="emt" style="margin: 0; font-size: 19px; font-weight: 800; color: #1A31B7">{{em.title}}</h2>
+<sc-if value="{{em.hasDone}}"><p role="status" style="margin: 0; padding: 10px 14px; background: #e3f7ef; border-radius: 9px; color: #005448">{{em.done}}</p></sc-if>
+<div role="group" aria-label="Send to" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px">
+<label style="display: flex; align-items: flex-start; gap: 10px; min-height: 44px; box-sizing: border-box; padding: 9px 12px; border: 1.5px solid #c9cedb; border-radius: 9px; cursor: pointer"><input type="checkbox" checked="{{em.toT}}" disabled="{{em.never}}" onChange="{{em.flipT}}" style="width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: #1A31B7"><span style="min-width: 0"><strong style="display: block">{{em.tText}}</strong><span style="font-size: 13px; font-weight: 400; color: #5b6270; overflow-wrap: anywhere">{{em.tNote}}</span></span></label>
+<label style="display: flex; align-items: flex-start; gap: 10px; min-height: 44px; box-sizing: border-box; padding: 9px 12px; border: 1.5px solid #c9cedb; border-radius: 9px; cursor: pointer"><input type="checkbox" checked="{{em.toL}}" disabled="{{em.noL}}" onChange="{{em.flipL}}" style="width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: #1A31B7"><span style="min-width: 0"><strong style="display: block">{{em.lText}}</strong><span style="font-size: 13px; font-weight: 400; color: #5b6270; overflow-wrap: anywhere">{{em.lNote}}</span></span></label>
+</div>
+<p style="margin: -4px 0 0; font-size: 13px; color: #5b6270">CC: {{cc}}</p>
+<div role="group" aria-label="Preview" style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" onClick="{{em.tabT.go}}" aria-pressed="{{em.tabT.on}}" style="min-height: 44px; padding: 0 14px; background: {{em.tabT.bg}}; color: {{em.tabT.fg}}; border: 1.5px solid {{em.tabT.line}}; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Teacher email</button><button type="button" onClick="{{em.tabL.go}}" aria-pressed="{{em.tabL.on}}" style="min-height: 44px; padding: 0 14px; background: {{em.tabL.bg}}; color: {{em.tabL.fg}}; border: 1.5px solid {{em.tabL.line}}; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Learner email</button></div>
+<div><label for="ems">Subject</label><input id="ems" value="{{em.subject}}" onChange="{{em.setSubject}}"></div>
+<div><label for="emn">Add a line (optional)</label><input id="emn" value="{{em.note}}" onChange="{{em.setNote}}" placeholder="Shown under the greeting"></div>
+<div style="padding: 18px 20px; border: 1px solid #e3e6ee; border-radius: 10px; background: #fbfbfd">
+<p style="margin: 0 0 10px">{{em.hello}}</p>
+<sc-if value="{{em.hasNote}}"><p style="margin: 0 0 10px">{{em.note}}</p></sc-if>
+<sc-for list="{{em.before}}" as="p"><p style="margin: 0 0 10px">{{p.t}}</p></sc-for>
+<sc-if value="{{em.table}}">
+<dl style="margin: 4px 0 14px; display: grid; grid-template-columns: 110px 1fr; gap: 5px 10px"><sc-for list="{{em.facts}}" as="x"><dt style="color: #5b6270">{{x.k}}</dt><dd style="margin: 0; font-weight: 700">{{x.v}}</dd></sc-for><dt style="color: #5b6270">Teams link</dt><dd style="margin: 0; font-weight: 700; color: {{em.meetFg}}">{{em.meet}}</dd></dl>
+<p style="margin: 0 0 4px; font-weight: 800">{{em.title2}}</p>
+<ol style="margin: 0 0 14px; padding: 0; list-style: none; font-size: 14px"><sc-for list="{{em.rows}}" as="o"><li style="display: grid; grid-template-columns: 78px 1fr; gap: 10px; padding: 4px 0; border-top: 1px solid #e3e6ee; color: {{o.fg}}"><span style=" font-variant-numeric: tabular-nums">{{o.date}}</span><span>{{o.text}}</span></li></sc-for></ol>
+</sc-if>
+<sc-if value="{{em.hasNotes}}"><p style="margin: 0 0 4px; font-weight: 800">{{em.notesTitle}}</p><ul style="margin: 0 0 14px; padding-left: 20px"><sc-for list="{{em.notes}}" as="p"><li style="margin: 0 0 4px">{{p.t}}</li></sc-for></ul></sc-if>
+<sc-for list="{{em.after}}" as="p"><p style="margin: 0 0 10px">{{p.t}}</p></sc-for>
+<p style="margin: 14px 0 0">Thanks and best regards,</p>
+<p style="margin: 6px 0 0"><strong>{{sign}}</strong><br>Human Resources Teachers Department (HRT Dept)<br>VUS - The English Center</p>
+</div>
+</div>
+<div style="padding: 14px 24px; border-top: 1px solid #e3e6ee; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px"><button type="button" onClick="{{em.close}}" style="min-height: 44px; padding: 0 14px; background: #ffffff; color: #434a59; border: 1.5px solid #c9cedb; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Not now</button><button type="button" onClick="{{em.send}}" aria-busy="{{em.busy}}" style="min-height: 44px; padding: 0 18px; background: #1A31B7; color: #ffffff; border: 2px solid #1A31B7; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">{{em.sendText}}</button></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{rm.open}}">
+<div style="position: fixed; inset: 0; z-index: 9; background: rgba(16, 22, 48, 0.5); display: flex; align-items: center; justify-content: center; padding: 20px">
+<div role="dialog" aria-modal="true" aria-labelledby="rmt" style="width: 100%; max-width: 1000px; max-height: 100%; box-sizing: border-box; background: #ffffff; border-radius: 14px; display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 20px 24px 14px"><h2 id="rmt" style="margin: 0; font-size: 19px; font-weight: 800; color: #1A31B7">{{rm.title}}</h2><p style="margin: 2px 0 0; font-size: 14px; color: #5b6270">Each learner gets their own email, written from their attendance. Pick a name to read it.</p></div>
+<div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-wrap: wrap; border-top: 1px solid #e3e6ee">
+<ul style="flex: 1 1 300px; max-height: max(340px, 50vh); overflow-y: auto; margin: 0; padding: 8px 0; box-sizing: border-box; list-style: none; border-right: 1px solid #e3e6ee">
+<sc-for list="{{rm.list}}" as="p"><li style="display: flex; align-items: center; background: {{p.bg}}; border-left: 4px solid {{p.line}}"><label style="flex: none; width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer"><input type="checkbox" aria-label="{{p.tick}}" checked="{{p.on}}" onChange="{{p.flip}}" style="width: 20px; height: 20px; accent-color: #1A31B7"></label><button type="button" onClick="{{p.go}}" aria-pressed="{{p.cur}}" style="flex: 1; min-width: 0; min-height: 56px; padding: 6px 12px 6px 0; text-align: left; background: none; border: 0; font: inherit; cursor: pointer"><strong style="display: block; font-size: 15px; color: #231F20">{{p.name}}</strong><span style="font-size: 13px; color: #5b6270">{{p.why}} · {{p.cls}}</span><span style="display: block; font-size: 13px; font-weight: 700; color: #005448">{{p.sent}}</span></button></li></sc-for>
+</ul>
+<div style="flex: 2 1 520px; min-width: 0; box-sizing: border-box; padding: 16px 24px 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px"><span style="font-size: 14px; color: #5b6270; overflow-wrap: anywhere">To: <strong style="color: #231F20">{{rm.to}}</strong><br>CC: {{cc}}</span><span style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #5b6270"><button type="button" onClick="{{rm.prev}}" style="min-height: 44px; padding: 0 14px; background: #ffffff; color: #434a59; border: 1.5px solid #c9cedb; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Previous</button>{{rm.pos}}<button type="button" onClick="{{rm.next}}" style="min-height: 44px; padding: 0 14px; background: #ffffff; color: #434a59; border: 1.5px solid #c9cedb; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Next</button></span></div>
+<div style="margin-top: 14px; border: 1px solid #e3e6ee; border-radius: 10px; overflow: hidden">
+<p style="margin: 0; padding: 12px 20px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; font-weight: 800">{{rm.subject}}</p>
+<div style="padding: 18px 20px; line-height: 1.55">
+<p style="margin: 0 0 10px">{{rm.hello}}</p>
+<sc-for list="{{rm.lead}}" as="p"><p style="margin: 0 0 14px">{{p.t}}</p></sc-for>
+<div style="margin: 0 0 16px; padding: 14px 16px; background: #eef0fb; border-radius: 9px"><strong>{{rm.atText}}</strong><span aria-hidden="true" style="display: block; height: 10px; margin: 8px 0; background: #ffffff; border-radius: 5px; overflow: hidden"><span style="display: block; height: 10px; width: {{rm.atW}}; background: #1A31B7"></span></span><span style="font-size: 14px; color: #2f3542">{{rm.goal}}</span></div>
+<p style="margin: 0 0 4px; font-weight: 800">{{rm.gapsTitle}}</p>
+<ul style="margin: 0 0 16px; padding: 0; list-style: none; font-size: 15px"><sc-for list="{{rm.gaps}}" as="g"><li style="display: grid; grid-template-columns: 100px 1fr; gap: 10px; padding: 5px 0; border-top: 1px solid #e3e6ee"><span style="color: #5b6270">{{g.d}}</span><span>{{g.t}}</span></li></sc-for></ul>
+<sc-if value="{{rm.hasNext}}"><p style="margin: 0 0 16px"><strong>Your next class: {{rm.nextText}}</strong><br>“{{rm.topic}}”<br><span style="color: #1A31B7; font-weight: 800; text-decoration: underline">Join on Microsoft Teams</span></p></sc-if>
+<p style="margin: 0 0 4px">If it is hard for you to join, please reply with the number that fits you:</p>
+<ol style="margin: 0 0 14px; padding-left: 24px"><sc-for list="{{rm.options}}" as="o"><li style="margin: 0 0 2px">{{o.t}}</li></sc-for></ol>
+<p style="margin: 0 0 14px">Your answer helps us support you and plan the next classes. We look forward to seeing you.</p>
+<p style="margin: 0">Thanks and best regards,</p>
+<p style="margin: 6px 0 0"><strong>{{sign}}</strong><br>Human Resources Teachers Department (HRT Dept)<br>VUS - The English Center</p>
+</div></div>
+</div>
+</div>
+<div style="padding: 14px 24px; border-top: 1px solid #e3e6ee; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px"><button type="button" onClick="{{rm.close}}" style="min-height: 44px; padding: 0 14px; background: #ffffff; color: #434a59; border: 1.5px solid #c9cedb; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Not now</button><button type="button" onClick="{{rm.send}}" aria-busy="{{rm.busy}}" style="min-height: 44px; padding: 0 18px; background: #1A31B7; color: #ffffff; border: 2px solid #1A31B7; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">{{rm.sendText}}</button></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{fn.open}}">
+<div style="position: fixed; inset: 0; z-index: 9; background: rgba(16, 22, 48, 0.5); display: flex; align-items: center; justify-content: center; padding: 20px">
+<div role="dialog" aria-modal="true" aria-labelledby="fnt" style="width: 100%; max-width: 1000px; max-height: 100%; box-sizing: border-box; background: #ffffff; border-radius: 14px; display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 20px 24px 14px"><h2 id="fnt" style="margin: 0; font-size: 19px; font-weight: 800; color: #1A31B7">{{fn.title}}</h2><p style="margin: 2px 0 0; font-size: 14px; color: #5b6270">{{fn.about}}</p><div role="group" aria-label="Which learners" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px"><sc-for list="{{fn.tabs}}" as="b"><button type="button" onClick="{{b.go}}" aria-pressed="{{b.on}}" style="min-height: 44px; padding: 0 16px; background: {{b.bg}}; color: {{b.fg}}; border: 1.5px solid {{b.line}}; border-radius: 999px; font: inherit; font-weight: 800; cursor: pointer">{{b.t}}</button></sc-for></div></div>
+<div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-wrap: wrap; border-top: 1px solid #e3e6ee">
+<ul style="flex: 1 1 300px; max-height: max(340px, 50vh); overflow-y: auto; margin: 0; padding: 8px 0; box-sizing: border-box; list-style: none; border-right: 1px solid #e3e6ee">
+<sc-for list="{{fn.list}}" as="p"><li style="display: flex; align-items: center; background: {{p.bg}}; border-left: 4px solid {{p.line}}"><label style="flex: none; width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer"><input type="checkbox" aria-label="{{p.tick}}" checked="{{p.on}}" onChange="{{p.flip}}" style="width: 20px; height: 20px; accent-color: #1A31B7"></label><button type="button" onClick="{{p.go}}" aria-pressed="{{p.cur}}" style="flex: 1; min-width: 0; min-height: 56px; padding: 6px 12px 6px 0; text-align: left; background: none; border: 0; font: inherit; cursor: pointer"><strong style="display: block; font-size: 15px; color: #231F20">{{p.name}}</strong><span style="font-size: 13px; color: #5b6270">{{p.why}} · {{p.cls}}</span><span style="display: block; font-size: 13px; font-weight: 700; color: #005448">{{p.sent}}</span></button></li></sc-for>
+</ul>
+<div style="flex: 2 1 520px; min-width: 0; box-sizing: border-box; padding: 16px 24px 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px"><span style="font-size: 14px; color: #5b6270; overflow-wrap: anywhere">To: <strong style="color: #231F20">{{fn.to}}</strong><br>CC: {{cc}}</span><span style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #5b6270"><button type="button" onClick="{{fn.prev}}" style="min-height: 44px; padding: 0 14px; background: #ffffff; color: #434a59; border: 1.5px solid #c9cedb; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Previous</button>{{fn.pos}}<button type="button" onClick="{{fn.next}}" style="min-height: 44px; padding: 0 14px; background: #ffffff; color: #434a59; border: 1.5px solid #c9cedb; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Next</button></span></div>
+<div style="margin-top: 14px; border: 1px solid #e3e6ee; border-radius: 10px; overflow: hidden">
+<p style="margin: 0; padding: 12px 20px; background: #f6f7fb; border-bottom: 1px solid #e3e6ee; font-weight: 800">{{fn.subject}}</p>
+<div style="padding: 18px 20px; line-height: 1.55">
+<p style="margin: 0 0 10px">{{fn.hello}}</p>
+<sc-for list="{{fn.lead}}" as="p"><p style="margin: 0 0 14px">{{p.t}}</p></sc-for>
+<sc-if value="{{fn.hasSteps}}"><div style="margin: 0 0 16px; padding: 14px 16px 6px; background: #eef0fb; border-radius: 9px"><strong>{{fn.boxTitle}}</strong><ol style="margin: 6px 0 0; padding-left: 22px"><sc-for list="{{fn.steps}}" as="o"><li style="margin: 0 0 6px">{{o.t}}</li></sc-for></ol></div></sc-if>
+<sc-if value="{{fn.hasBtn}}"><p style="margin: 0 0 16px"><span style="display: inline-block; padding: 11px 20px; background: #1A31B7; color: #ffffff; border-radius: 9px; font-weight: 800">{{fn.btn}}</span></p></sc-if>
+<sc-if value="{{fn.hasWhy}}"><p style="margin: 0 0 8px"><strong>{{fn.boxTitle}}</strong> Click the answer that fits you best:</p><div style="display: flex; flex-direction: column; gap: 6px; margin: 0 0 16px"><sc-for list="{{fn.reasons}}" as="o"><span style="padding: 9px 14px; border: 1.5px solid #c9cedb; border-radius: 9px; color: #1A31B7; font-weight: 700">{{o.t}}</span></sc-for></div></sc-if>
+<sc-for list="{{fn.after}}" as="p"><p style="margin: 0 0 14px">{{p.t}}</p></sc-for>
+<p style="margin: 0">Thanks and best regards,</p>
+<p style="margin: 6px 0 0"><strong>{{sign}}</strong><br>Human Resources Teachers Department (HRT Dept)<br>VUS - The English Center</p>
+</div></div>
+<sc-if value="{{fn.isCert}}"><div style="margin-top: 14px; padding: 14px 18px; border: 1.5px solid #008385; border-radius: 10px; font-size: 15px"><strong>When {{fn.first}} submits the survey, the web does this by itself</strong><ol style="margin: 6px 0 0; padding-left: 22px"><li style="margin: 0 0 4px">Opens the certificate on the screen, ready to download.</li><li style="margin: 0 0 4px">Emails a copy: <span style="overflow-wrap: anywhere">{{fn.file}}</span></li><li>Marks the survey and the certificate as done in your class page.</li></ol></div></sc-if>
+</div>
+</div>
+<div style="padding: 14px 24px; border-top: 1px solid #e3e6ee; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px"><button type="button" onClick="{{fn.close}}" style="min-height: 44px; padding: 0 14px; background: #ffffff; color: #434a59; border: 1.5px solid #c9cedb; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Not now</button><button type="button" onClick="{{fn.send}}" aria-busy="{{fn.busy}}" style="min-height: 44px; padding: 0 18px; background: #1A31B7; color: #ffffff; border: 2px solid #1A31B7; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">{{fn.sendText}}</button></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ct.open}}">
+<div style="position: fixed; inset: 0; z-index: 9; background: rgba(16, 22, 48, 0.5); display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box">
+<div role="dialog" aria-modal="true" aria-labelledby="ctt" style="width: 100%; max-width: 760px; max-height: 100%; box-sizing: border-box; background: #ffffff; border-radius: 14px; display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 20px 24px 14px"><h2 id="ctt" style="margin: 0; font-size: 19px; font-weight: 800; color: #1A31B7">{{ct.title}}</h2><p style="margin: 2px 0 0; font-size: 14px; color: #434a59">{{ct.rule}}</p><div role="group" aria-label="Which learners" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px"><sc-for list="{{ct.tabs}}" as="b"><button type="button" onClick="{{b.go}}" aria-pressed="{{b.on}}" style="min-height: 44px; padding: 0 16px; background: {{b.bg}}; color: {{b.fg}}; border: 1.5px solid {{b.line}}; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">{{b.t}}</button></sc-for></div></div>
+<ul class="ct" style="flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 0 24px; list-style: none; border-top: 1px solid #e3e6ee">
+<sc-for list="{{ct.list}}" as="p"><li style="padding: 10px 0; border-bottom: 1px solid #edeff5">
+<span style="min-width: 0"><strong style="display: block">{{p.name}}</strong><span style="font-size: 13px; color: #5b6270">{{p.cid}}</span></span>
+<span class="bar" style="font-size: 14px"><span style="font-variant-numeric: tabular-nums"><strong>{{p.at}}</strong> of {{p.tot}} sessions, {{p.pct}}</span><span aria-hidden="true" style="position: relative; display: block; height: 8px; margin-top: 4px; background: #e4e7f0; border-radius: 4px"><span style="display: block; height: 8px; width: {{p.pct}}; background: {{p.barBg}}; border-radius: 4px"></span><span style="position: absolute; left: 80%; top: -3px; width: 2px; height: 14px; background: #231F20"></span></span></span>
+<span class="set"><sc-if value="{{p.canSet}}"><button type="button" role="switch" aria-checked="{{p.on}}" aria-label="{{p.swLabel}}" onClick="{{p.flip}}" style="min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 0; background: none; border: 0; font: inherit; font-size: 14px; font-weight: 800; color: {{p.swFg}}; cursor: pointer"><span aria-hidden="true" style="flex: none; width: 42px; height: 24px; padding: 3px; box-sizing: border-box; border-radius: 999px; background: {{p.swBg}}; display: flex"><span class="knob" style="width: 18px; height: 18px; border-radius: 50%; background: #ffffff; transform: {{p.swAt}}"></span></span>{{p.swText}}</button><span style="display: block; font-size: 13px; color: #005448; font-weight: 700">{{p.okText}}</span></sc-if><sc-if value="{{p.isSure}}"><span style="font-size: 14px; font-weight: 800; color: #005448">Gets a certificate</span></sc-if></span>
+</li></sc-for>
+</ul>
+<div style="padding: 14px 24px; border-top: 1px solid #e3e6ee; display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><p role="status" style="margin: 0; flex: 1 1 240px; font-size: 14px; font-weight: 700">{{ct.sum}}</p><button type="button" onClick="{{ct.mail}}" style="min-height: 44px; padding: 0 16px; background: #ffffff; color: #434a59; border: 1.5px solid #c9cedb; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Preview the emails</button><button type="button" onClick="{{ct.close}}" style="min-height: 44px; padding: 0 18px; background: #1A31B7; color: #ffffff; border: 2px solid #1A31B7; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Done</button></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{working}}"><div role="status" class="saving">Saving…</div></sc-if>
+<sc-if value="{{toastOn}}"><div role="status" onMouseEnter="{{toast.wait}}" class="{{toastCls}}" style="position: fixed; left: 50%; bottom: 20px; z-index: 12; width: min(440px, calc(100% - 32px)); box-sizing: border-box; padding: 12px 8px 12px 18px; background: {{toast.bg}}; border: 2px solid {{toast.line}}; border-radius: 12px; display: flex; align-items: center; gap: 10px"><span style="flex: 1; min-width: 0; line-height: 1.35"><strong style="display: block">{{toast.title}}</strong><span style="font-size: 14px; color: #434a59">{{toast.body}}</span></span><button type="button" onClick="{{toast.close}}" style="flex: none; min-height: 44px; padding: 0 10px; background: none; border: 0; color: #1A31B7; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Close</button></div></sc-if>
+
+<sc-if value="{{modalOpen}}">
+<div style="position: fixed; inset: 0; z-index: 10; background: rgba(16, 22, 48, 0.5); display: flex; align-items: center; justify-content: center; padding: 20px">
+<div role="dialog" aria-modal="true" aria-labelledby="mt" style="width: 100%; max-width: 420px; box-sizing: border-box; background: #ffffff; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="mt" style="margin: 0; font-size: 19px; font-weight: 800; color: #1A31B7; overflow-wrap: anywhere">{{modalTitle}}</h2>
+<p style="margin: 0; color: #434a59">{{modalBody}}</p>
+<div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px">
+<sc-if value="{{modalAsk}}">
+<button type="button" onClick="{{closeModal}}" style="min-height: 44px; padding: 0 18px; background: #ffffff; color: #434a59; border: 2px solid #c9cedb; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Cancel</button>
+</sc-if>
+<button type="button" onClick="{{modalOk}}" style="min-height: 44px; padding: 0 18px; background: #1A31B7; color: #ffffff; border: 2px solid #1A31B7; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">{{modalOkText}}</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>

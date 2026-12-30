@@ -1,0 +1,18 @@
+body{margin:0;background:#f6f7fb}
+button{transition:transform 80ms ease-out,background-color 150ms ease-out}button:active{transform:scale(.97)}button[aria-busy=true]{cursor:progress}.knob{transition:transform 150ms ease-out}@media (prefers-reduced-motion: reduce){button,.knob,.toast{transition:none;animation:none}button:active{transform:none}}
+a{color:#1A31B7}a:hover{color:#12227f}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #8fa0f5;outline-offset:2px}
+.sv{border-collapse:separate;border-spacing:0;overflow:clip}
+.sv tbody tr:last-child th,.sv tbody tr:last-child td{border-bottom:0}
+.lf label{display:block;margin:14px 0 6px;font-size:14px;font-weight:800}
+.lf input,.lf select{width:100%;box-sizing:border-box;height:46px;padding:0 12px;border:1.5px solid #c9cedb;border-radius:9px;background:#fff;font:inherit;color:#231F20}
+.lf input:disabled{background:#f1f3f5;color:#5b6270}
+.kv{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 14px;margin:0}
+.kv dt{color:#5b6270}.kv dd{margin:0;font-weight:800}
+.ol{border:2px solid #1A31B7;border-radius:9px;padding:0 14px}.ol summary{min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;color:#1A31B7;font-weight:800;cursor:pointer}.ol summary::after{content:"";width:8px;height:8px;border:solid #1A31B7;border-width:0 2.2px 2.2px 0;transform:translateY(-2px) rotate(45deg)}.ol[open]{padding-bottom:8px}.ol[open] summary::after{transform:translateY(2px) rotate(225deg)}.ol summary:focus-visible{outline:3px solid #8fa0f5;outline-offset:2px}
+.lb{display:none}
+@media (max-width:640px){.hd{padding:10px 12px!important;gap:8px 12px!important}.hd img{height:36px!important}.hd nav{order:3;flex:1 1 100%!important}.hd nav button{padding:0 10px!important}
+main{padding-left:14px!important;padding-right:14px!important}h1{font-size:26px!important}
+.lf input,.lf select,textarea,select{font-size:16px!important}
+.sv,.sv tbody,.sv tr{display:block}.sv thead{display:none}.sv tbody th{display:block;padding:10px 12px 2px!important;border:0!important}.sv tbody tr{border-bottom:1px solid #e3e6ee}.sv tbody tr:last-child{border-bottom:0}.sv td{display:inline-block;width:20%;vertical-align:top;border:0!important}
+.sv td label{flex-direction:column;justify-content:flex-start!important;gap:4px;padding:6px 2px 10px;min-height:62px!important}.sv .lb{display:block;font-size:11px;line-height:1.2;text-align:center;color:#5b6270}}

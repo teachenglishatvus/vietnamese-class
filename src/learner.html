@@ -1,0 +1,285 @@
+<div id="top" style="min-height: 100%; box-sizing: border-box; background: #f6f7fb; color: #231F20; font-family: 'LC-VUS Pro', 'Segoe UI', Arial, sans-serif; font-size: 15px; line-height: 1.45">
+
+<header class="hd" style="background: #ffffff; border-bottom: 3px solid #F6042E; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+<img src="{{logo}}" alt="VUS - The English Center" style="height: 48px; width: auto; display: block">
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 auto">
+<sc-for list="{{nav}}" as="n">
+<button type="button" onClick="{{n.go}}" aria-current="{{n.current}}" style="min-height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: {{n.bg}}; color: {{n.fg}}; font: inherit; font-weight: 800; cursor: pointer">{{n.label}}</button>
+</sc-for>
+</nav>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="font-size: 14px; color: #5b6270">{{who}}</span>
+<sc-if value="{{hasUser}}">
+<button type="button" onClick="{{goSignin}}" style="min-height: 44px; padding: 0 14px; background: #ffffff; color: #1A31B7; border: 1.5px solid #c9cedb; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">Switch</button>
+</sc-if>
+<sc-if value="{{hasUser}}">
+<button type="button" onClick="{{signOut}}" style="min-height: 44px; padding: 0 14px; background: #ffffff; color: #1A31B7; border: 1.5px solid #c9cedb; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">Sign out</button>
+</sc-if>
+<sc-if value="{{noUser}}">
+<button type="button" onClick="{{goSignin}}" style="min-height: 44px; padding: 0 14px; background: #ffffff; color: #1A31B7; border: 1.5px solid #c9cedb; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">Sign in</button>
+</sc-if>
+</div>
+</header>
+
+<sc-if value="{{isSignin}}">
+<main style="max-width: 560px; margin: 0 auto; padding: 14px 24px 64px; box-sizing: border-box">
+<button type="button" onClick="{{signBack}}" style="height: 44px; padding: 0; margin: 0 0 14px; display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; color: #1A31B7; font: inherit; font-weight: 800; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1A31B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"></path></svg>Back</button>
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-family: inherit; font-weight: 900; font-size: 28px; line-height: 1.15; color: #1A31B7">{{signTitle}}</h1>
+<p style="margin: 0; color: #434a59; overflow-wrap: anywhere">{{signText}}</p>
+<p style="margin: 0; color: #434a59">Use your <strong style="white-space: nowrap">@vus.edu.vn</strong> or <strong style="white-space: nowrap">@vus-etsc.edu.vn</strong> account.</p>
+<div>{{google}}</div>
+</section>
+</main>
+</sc-if>
+
+<sc-if value="{{isWhy}}">
+<main style="max-width: 620px; margin: 0 auto; padding: 40px 24px 64px; box-sizing: border-box">
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<sc-if value="{{whyAsk}}">
+<h1 style="margin: 0; font-weight: 900; font-size: 26px; line-height: 1.2; color: #1A31B7">What made it hard to continue?</h1>
+<p style="margin: 0; color: #434a59">Choose the answer that fits you best. It helps us plan the next classes.</p>
+<div role="group" aria-label="Reason" style="display: flex; flex-direction: column; gap: 8px"><sc-for list="{{whyList}}" as="o"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="min-height: 48px; padding: 10px 16px; text-align: left; border: 1.5px solid {{o.line}}; background: {{o.bg}}; color: #231F20; border-radius: 9px; font: inherit; font-weight: 700; cursor: pointer">{{o.t}}</button></sc-for></div>
+<div><label for="wm" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 800">Anything to add? (optional)</label><textarea id="wm" rows="3" value="{{whyMore}}" onChange="{{setWhyMore}}" style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1.5px solid #c9cedb; border-radius: 9px; font: inherit; color: #231F20"></textarea></div>
+<button type="button" onClick="{{whySend}}" aria-busy="{{busy}}" style="min-height: 48px; padding: 0 22px; background: #1A31B7; color: #ffffff; border: 0; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">{{whyText}}</button>
+</sc-if>
+<sc-if value="{{whyDone}}">
+<h1 style="margin: 0; font-weight: 900; font-size: 26px; line-height: 1.2; color: #1A31B7">Thank you for telling us</h1>
+<p style="margin: 0; color: #434a59">Your answer is saved. You are welcome to join the next class any time.</p>
+<button type="button" onClick="{{goList}}" style="min-height: 48px; padding: 0 22px; background: #1A31B7; color: #ffffff; border: 0; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">See open classes</button>
+</sc-if>
+</section>
+</main>
+</sc-if>
+
+<sc-if value="{{isHome}}">
+<main style="max-width: 860px; margin: 0 auto; padding: 52px 24px 64px; box-sizing: border-box; text-align: center">
+<h1 style="margin: 0 0 6px; font-family: inherit; font-weight: 900; font-size: 38px; line-height: 1.15; color: #1A31B7">Vietnamese Class for VUS Teachers</h1>
+<p style="margin: 0 0 32px; color: #5b6270">{{homeNote}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; align-items: stretch">
+<button type="button" onClick="{{goList}}" style="flex: 1 1 300px; max-width: 380px; background: #ffffff; color: inherit; border: 1px solid #e3e6ee; border-top: 5px solid #F6042E; border-radius: 16px; padding: 30px 24px; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 10px; align-items: center">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F6042E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H5.5A1.5 1.5 0 0 1 4 15.5z"></path><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h4.5a1.5 1.5 0 0 0 1.5-1.5z"></path></svg>
+<span style="font-size: 20px; font-weight: 800; color: #c40025">Class Registration</span>
+<span style="color: #5b6270; line-height: 1.5">Browse the classes that are open, check remaining seats and register for the one that fits your schedule.</span>
+</button>
+<button type="button" onClick="{{goMy}}" style="flex: 1 1 300px; max-width: 380px; background: #ffffff; color: inherit; border: 1px solid #e3e6ee; border-top: 5px solid #1A31B7; border-radius: 16px; padding: 30px 24px; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 10px; align-items: center">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1A31B7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 12 4l9 4.5-9 4.5z"></path><path d="M7 11v4.5c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V11"></path><path d="M21 8.5V14"></path></svg>
+<span style="font-size: 20px; font-weight: 800; color: #1A31B7">My Classes</span>
+<span style="color: #5b6270; line-height: 1.5">See your upcoming, ongoing and finished courses, your attendance, the end-of-course survey and your certificate.</span>
+</button>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{isList}}">
+<main style="max-width: 1100px; margin: 0 auto; padding: 14px 24px 64px; box-sizing: border-box">
+<button type="button" onClick="{{goHome}}" style="height: 44px; padding: 0; display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; color: #1A31B7; font: inherit; font-weight: 800; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1A31B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"></path></svg>Back to home</button>
+<h1 style="margin: 2px 0 6px; text-align: center; font-family: inherit; font-weight: 900; font-size: 34px; line-height: 1.15; color: #1A31B7">Vietnamese Class Registration</h1>
+<p style="margin: 0 0 20px; text-align: center; color: #c40025; font-size: 16px; font-weight: 800">Choose the class that fits your schedule — each learner may register for 1 class only.</p>
+
+<sc-if value="{{hasBanner}}">
+<div style="margin: 0 0 20px; background: #e8ebfb; border: 1.5px solid #1A31B7; border-radius: 10px; padding: 6px 14px; color: #12227f; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 14px"><span>You are registered for: <strong>{{bannerText}}</strong></span><button type="button" onClick="{{openMine}}" style="min-height: 44px; padding: 0; background: none; border: 0; color: #1A31B7; font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer">{{bannerBtn}}</button></div>
+</sc-if>
+
+<sc-if value="{{waiting}}"><p role="status" style="margin: 0; padding: 40px 0; text-align: center; color: #5b6270">Loading, please wait…</p></sc-if>
+<sc-if value="{{listEmpty}}">
+<div style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 48px 24px; text-align: center">
+<p style="margin: 0 0 6px; font-size: 17px; font-weight: 800">No classes are open for registration right now.</p>
+<p style="margin: 0; font-size: 14px; color: #5b6270">{{emptyNote}}</p>
+</div>
+</sc-if>
+
+<div style="display: flex; flex-wrap: wrap; gap: 26px; justify-content: center; align-items: flex-start">
+<sc-for list="{{cols}}" as="col">
+<section style="flex: 1 1 420px; min-width: 0; max-width: 490px">
+<h2 style="margin: 0; background: {{col.color}}; color: #ffffff; font-weight: 800; font-size: 18px; padding: 11px 16px; border-radius: 10px 10px 0 0; text-align: center">{{col.title}}</h2>
+<div style="background: #eef0fb; border: 2px solid {{col.color}}; border-top: 0; border-radius: 0 0 10px 10px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{col.cards}}" as="c">
+<article style="background: #ffffff; border: 1px solid #e3e6ee; border-top: 4px solid {{col.color}}; border-radius: 13px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+<span style="align-self: flex-start; font-size: 13px; font-weight: 800; padding: 3px 12px; border-radius: 999px; background: {{c.badgeBg}}; color: {{c.badgeFg}}">{{c.badge}}</span>
+<h3 style="margin: 0; font-size: 18px; font-weight: 800">{{c.name}}</h3>
+<span style="color: #5b6270">{{c.when}}</span>
+<span style="color: #5b6270">{{c.dates}}</span>
+<span style="color: #5b6270">Register by: <strong style="color: #231F20">{{c.deadline}}</strong></span>
+<span style="color: #5b6270">{{c.seats}} registered</span>
+<div style="background: #eef0f6; border-radius: 6px; height: 10px; overflow: hidden"><div style="height: 100%; border-radius: 6px; background: {{c.bar}}; width: {{c.pct}}"></div></div>
+<sc-if value="{{c.canOpen}}">
+<button type="button" onClick="{{c.open}}" style="min-height: 46px; margin-top: 4px; background: {{col.color}}; color: #ffffff; border: 0; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">View details</button>
+</sc-if>
+<sc-if value="{{c.full}}">
+<button type="button" disabled="{{ true }}" style="min-height: 46px; margin-top: 4px; background: #e3e6ee; color: #5b6270; border: 0; border-radius: 9px; font: inherit; font-weight: 800">Full</button>
+</sc-if>
+</article>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{isDetail}}">
+<main style="max-width: 660px; margin: 0 auto; padding: 14px 24px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<button type="button" onClick="{{goList}}" style="align-self: flex-start; height: 44px; padding: 0; display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; color: #1A31B7; font: inherit; font-weight: 800; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1A31B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"></path></svg>Back to class list</button>
+
+<sc-if value="{{d.closed}}">
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+<span style="font-size: 13px; font-weight: 800; padding: 3px 12px; border-radius: 999px; background: #ffe1e6; color: #b00020">Registration closed</span>
+<h1 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 800; color: #1A31B7">{{d.name}}</h1>
+<p style="margin: 0; background: #ffe1e6; border-radius: 8px; padding: 12px 14px; color: #b00020; font-weight: 700">The registration deadline for this class ({{d.deadline}}) has passed. This class is no longer open for registration.</p>
+<button type="button" onClick="{{goList}}" style="align-self: stretch; min-height: 46px; background: #1A31B7; color: #ffffff; border: 0; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Back to class list</button>
+</section>
+</sc-if>
+
+<sc-if value="{{d.open}}">
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: flex-start; font-size: 13px; font-weight: 800; padding: 3px 12px; border-radius: 999px; background: {{d.badgeBg}}; color: {{d.badgeFg}}">{{d.badge}}</span>
+<h1 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 800; color: #1A31B7">{{d.name}}</h1>
+<dl class="kv"><dt>Day</dt><dd>{{d.day}}</dd><dt>Time</dt><dd>{{d.time}}</dd><dt>Course dates</dt><dd>{{d.dates}}</dd><dt>Register by</dt><dd>{{d.deadline}}</dd><dt>Seats</dt><dd>{{d.seats}}</dd></dl>
+<div style="background: #eef0f6; border-radius: 6px; height: 10px; overflow: hidden"><div style="height: 100%; border-radius: 6px; background: {{d.bar}}; width: {{d.pct}}"></div></div>
+<details class="ol"><summary>Course outline</summary><p style="margin: 0 0 8px; font-size: 14px; color: #5b6270">Dates change by themselves when the teacher has a day off.</p><ol style="margin: 0; padding: 0; list-style: none"><sc-for list="{{d.lines}}" as="o"><li style="display: grid; grid-template-columns: 84px 1fr; gap: 10px; padding: 7px 0; border-top: 1px solid #edeff5; color: {{o.fg}}"><span style="font-variant-numeric: tabular-nums">{{o.date}}</span><span>{{o.text}}</span></li></sc-for></ol></details>
+</section>
+</sc-if>
+
+<sc-if value="{{d.isMine}}">
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 800; color: #005448">You are registered for this class</h2>
+<button type="button" onClick="{{cancelReg}}" disabled="{{busy}}" aria-busy="{{busy}}" style="min-height: 46px; background: #ffffff; color: #c40025; border: 2px solid #F6042E; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">{{cancelText}}</button>
+<button type="button" onClick="{{goMy}}" style="min-height: 44px; background: #eef0fb; color: #1A31B7; border: 0; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">See attendance &amp; certificate in My Classes</button>
+</section>
+</sc-if>
+
+<sc-if value="{{d.warn}}">
+<p style="margin: 0; background: #e8ebfb; border-radius: 9px; padding: 12px 14px; color: #12227f">You are currently registered for class <strong>{{myClassId}}</strong>. Registering for this class will be blocked — please cancel your current registration first.</p>
+</sc-if>
+
+<sc-if value="{{d.guest}}">
+<section style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 800; color: #1A31B7">Sign in to register</h2>
+<p style="margin: 0; color: #434a59">The registration form opens here right after you sign in. Use your <strong style="white-space: nowrap">@vus.edu.vn</strong> or <strong style="white-space: nowrap">@vus-etsc.edu.vn</strong> account.</p>
+<div>{{google}}</div>
+</section>
+</sc-if>
+
+<sc-if value="{{d.form}}">
+<section class="lf" style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 24px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 800; color: #1A31B7">Register for this class</h2>
+<label for="fe">Email *</label><input id="fe" type="email" value="{{me}}" disabled="{{ true }}">
+<label for="fn">Full name *</label><input id="fn" type="text" value="{{fullName}}" onChange="{{setFullName}}" autocomplete="name" placeholder="John Smith">
+<label for="fc">Teacher code *</label><input id="fc" type="text" value="{{code}}" onChange="{{setCode}}" placeholder="e.g. TRISTAN.S">
+<label for="fp">Campus *</label><select id="fp" value="{{campus}}" onChange="{{setCampus}}"><option value="">-- Select campus --</option><sc-for list="{{campuses}}" as="o"><option value="{{o}}">{{o}}</option></sc-for></select>
+<label for="ft">Phone number *</label><input id="ft" type="tel" autocomplete="tel" value="{{phone}}" onChange="{{setPhone}}" placeholder="09xxxxxxxx">
+<button type="button" onClick="{{doRegister}}" disabled="{{d.stop}}" aria-busy="{{busy}}" style="width: 100%; min-height: 48px; margin-top: 20px; background: {{d.btnBg}}; color: {{d.btnFg}}; border: 0; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">{{d.btnText}}</button>
+</section>
+</sc-if>
+</main>
+</sc-if>
+
+<sc-if value="{{isMy}}">
+<main style="max-width: 820px; margin: 0 auto; padding: 14px 24px 64px; box-sizing: border-box">
+<button type="button" onClick="{{goHome}}" style="height: 44px; padding: 0; display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; color: #1A31B7; font: inherit; font-weight: 800; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1A31B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"></path></svg>Back to home</button>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 2px 0 16px">
+<h1 style="margin: 0; font-family: inherit; font-weight: 900; font-size: 34px; line-height: 1.15; color: #1A31B7">My Classes</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<select aria-label="Year" value="{{year}}" onChange="{{setYear}}" style="height: 44px; padding: 0 12px; border: 1.5px solid #c9cedb; border-radius: 8px; background: #ffffff; font: inherit; color: #231F20"><option value="">All years</option><sc-for list="{{years}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select>
+<select aria-label="Level" value="{{level}}" onChange="{{setLevel}}" style="height: 44px; padding: 0 12px; border: 1.5px solid #c9cedb; border-radius: 8px; background: #ffffff; font: inherit; color: #231F20"><option value="">All levels</option><sc-for list="{{levels}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 0 26px; border-bottom: 2px solid #e3e6ee; margin-bottom: 18px">
+<sc-for list="{{tabs}}" as="t">
+<button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="min-height: 46px; padding: 0 2px; margin-bottom: -2px; background: none; border: 0; border-bottom: 3px solid {{t.line}}; font: inherit; font-weight: 800; color: {{t.fg}}; cursor: pointer">{{t.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{myError}}"><p style="margin: 0 0 14px; background: #ffe1e6; border-radius: 8px; padding: 12px 14px; color: #b00020; font-weight: 700">{{myError}}</p></sc-if>
+<sc-if value="{{myEmpty}}">
+<p style="margin: 0; padding: 28px 0; color: #5b6270">{{myEmptyText}}</p>
+</sc-if>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{myCards}}" as="m">
+<article style="background: #ffffff; border: 1px solid #e3e6ee; border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="font-size: 13px; font-weight: 800; padding: 3px 12px; border-radius: 999px; background: {{m.badgeBg}}; color: {{m.badgeFg}}">{{m.badge}}</span>
+<sc-if value="{{m.live}}"><span style="font-size: 13px; font-weight: 800; padding: 3px 12px; border-radius: 999px; background: #e4e8fb; color: #1A31B7">Registered</span></sc-if>
+</div>
+<h2 style="margin: 0; font-size: 18px; font-weight: 800; color: #1A31B7">{{m.name}}</h2>
+<dl class="kv"><dt>Day</dt><dd>{{m.day}}</dd><dt>Time</dt><dd>{{m.time}}</dd><dt>Course dates</dt><dd>{{m.dates}}</dd></dl>
+<sc-if value="{{m.showAtt}}"><dl class="kv"><dt>Attendance</dt><dd>{{m.att}}</dd></dl></sc-if>
+<details class="ol"><summary>Course outline</summary><p style="margin: 0 0 8px; font-size: 14px; color: #5b6270">Dates change by themselves when the teacher has a day off.</p><ol style="margin: 0; padding: 0; list-style: none"><sc-for list="{{m.lines}}" as="o"><li style="display: grid; grid-template-columns: 84px 1fr; gap: 10px; padding: 7px 0; border-top: 1px solid #edeff5; color: {{o.fg}}"><span style="font-variant-numeric: tabular-nums">{{o.date}}</span><span>{{o.text}}</span></li></sc-for></ol></details>
+<sc-if value="{{m.failed}}"><p style="margin: 0; background: #fff1e0; border-radius: 8px; padding: 11px 14px; color: #5c3300">You came to {{m.attended}} of {{m.total}} sessions. The certificate needs {{m.required}} (80%), so there is no certificate for this course.</p></sc-if>
+<sc-if value="{{m.approved}}"><p style="margin: 0; background: #e3f7ef; border-radius: 8px; padding: 11px 14px; color: #005448; font-weight: 700">HRT approved your certificate for this course.</p></sc-if>
+<sc-if value="{{m.ask}}"><p style="margin: 0; background: #e8ebfb; border-radius: 8px; padding: 11px 14px; color: #12227f">{{m.askText}}</p></sc-if>
+<sc-if value="{{m.ask}}"><button type="button" onClick="{{m.openSurvey}}" style="min-height: 46px; background: #1A31B7; color: #ffffff; border: 0; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Complete survey</button></sc-if>
+<sc-if value="{{m.done}}"><p style="margin: 0; background: #e3f7ef; border-radius: 8px; padding: 11px 14px; color: #005448; font-weight: 700">{{m.doneText}}</p></sc-if>
+<sc-if value="{{m.canMake}}"><button type="button" onClick="{{m.make}}" disabled="{{busy}}" aria-busy="{{busy}}" style="min-height: 46px; background: #1A31B7; color: #ffffff; border: 0; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">{{makeText}}</button></sc-if>
+<sc-if value="{{m.cert}}"><a href="{{m.cert}}" target="_blank" rel="noopener" style="min-height: 46px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: #1A31B7; color: #ffffff; border-radius: 9px; font-weight: 800; text-decoration: none">Download certificate</a></sc-if>
+</article>
+</sc-for>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{surveyOpen}}">
+<div style="position: fixed; inset: 0; z-index: 20; background: rgba(16, 22, 48, 0.5); display: flex; align-items: center; justify-content: center; padding: 24px 14px; box-sizing: border-box">
+<div role="dialog" aria-modal="true" aria-labelledby="st" style="width: 100%; max-width: 800px; max-height: 100%; box-sizing: border-box; background: #ffffff; border-radius: 16px; display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 20px 24px 14px; border-bottom: 1px solid #e3e6ee">
+<h2 id="st" style="margin: 0 0 2px; font-size: 20px; font-weight: 800; color: #1A31B7">End-of-course survey</h2>
+<p style="margin: 0; font-size: 14px; color: #5b6270">{{surveyFor}} All questions are required.</p>
+<div style="display: flex; align-items: center; gap: 12px; margin-top: 10px; font-size: 14px; font-weight: 800; color: #1A31B7"><span>{{surveyCount}}</span><span style="flex: 1; height: 8px; background: #e4e8fb; border-radius: 5px; overflow: hidden"><span style="display: block; height: 100%; background: #1A31B7; width: {{surveyPct}}"></span></span></div>
+</div>
+<div ref="{{surveyBox}}" style="position: relative; padding: 18px 24px 22px; overflow-y: auto; flex: 1 1 auto; min-height: 0">
+<h3 style="margin: 0 0 10px; font-size: 16px; font-weight: 800">How much do you agree with the following?</h3>
+<div style="overflow-x: auto">
+<table class="sv" style="width: 100%; border: 1px solid #e3e6ee; border-radius: 10px; font-size: 14px">
+<thead><tr>
+<th scope="col" style="width: 40%; padding: 10px 14px; background: #eef0fb; border-bottom: 1px solid #c9cedb; text-align: left; color: #1A31B7; font-weight: 800">Statement</th>
+<th scope="col" style="width: 12%; padding: 10px 4px; background: #eef0fb; border-bottom: 1px solid #c9cedb; color: #1A31B7; font-size: 13px; line-height: 1.25; font-weight: 800">Strongly agree</th>
+<th scope="col" style="width: 12%; padding: 10px 4px; background: #eef0fb; border-bottom: 1px solid #c9cedb; color: #1A31B7; font-size: 13px; line-height: 1.25; font-weight: 800">Agree</th>
+<th scope="col" style="width: 12%; padding: 10px 4px; background: #eef0fb; border-bottom: 1px solid #c9cedb; color: #1A31B7; font-size: 13px; line-height: 1.25; font-weight: 800">Neutral</th>
+<th scope="col" style="width: 12%; padding: 10px 4px; background: #eef0fb; border-bottom: 1px solid #c9cedb; color: #1A31B7; font-size: 13px; line-height: 1.25; font-weight: 800">Disagree</th>
+<th scope="col" style="width: 12%; padding: 10px 4px; background: #eef0fb; border-bottom: 1px solid #c9cedb; color: #1A31B7; font-size: 13px; line-height: 1.25; font-weight: 800">Strongly disagree</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{scale}}" as="q">
+<tr data-q="{{q.n}}">
+<th scope="row" style="padding: 8px 14px; border-bottom: 1px solid #edeff5; background: {{q.bg}}; text-align: left; font-weight: 600; line-height: 1.35">{{q.n}}. {{q.text}} <span style="color: #c40025">*</span></th>
+<sc-for list="{{q.cells}}" as="o">
+<td style="padding: 0; border-bottom: 1px solid #edeff5; background: {{q.bg}}"><label style="display: flex; align-items: center; justify-content: center; min-height: 48px; cursor: pointer"><input type="radio" name="{{q.name}}" aria-label="{{o.label}}" checked="{{o.on}}" onChange="{{o.set}}" style="width: 19px; height: 19px; margin: 0; accent-color: #1A31B7"><span class="lb" aria-hidden="true">{{o.label}}</span></label></td>
+</sc-for>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<h3 style="margin: 24px 0 10px; font-size: 16px; font-weight: 800">Your feedback</h3>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{open}}" as="q">
+<div data-q="{{q.n}}" style="border: 1.5px solid {{q.line}}; border-radius: 10px; background: {{q.bg}}; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{q.isText}}"><label for="{{q.name}}" style="font-weight: 700">{{q.n}}. {{q.text}} <span style="color: #c40025">*</span></label></sc-if>
+<sc-if value="{{q.isText}}"><textarea id="{{q.name}}" rows="{{q.rows}}" value="{{q.value}}" onChange="{{q.set}}" placeholder="Type your answer here..." style="width: 100%; box-sizing: border-box; padding: 11px 12px; border: 1.5px solid #c9cedb; border-radius: 8px; font: inherit; color: #231F20; resize: vertical"></textarea></sc-if>
+<sc-if value="{{q.isChoice}}"><fieldset style="border: 0; margin: 0; padding: 0"><legend style="padding: 0; margin-bottom: 10px; font-weight: 700">{{q.n}}. {{q.text}} <span style="color: #c40025">*</span></legend><div style="display: flex; flex-wrap: wrap; gap: 10px"><sc-for list="{{q.cells}}" as="o"><label style="min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; border: 1.5px solid #c9cedb; border-radius: 999px; background: #ffffff; font-weight: 700; cursor: pointer"><input type="radio" name="{{q.name}}" checked="{{o.on}}" onChange="{{o.set}}" style="width: 18px; height: 18px; margin: 0; accent-color: #1A31B7">{{o.label}}</label></sc-for></div></fieldset></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="padding: 14px 24px; border-top: 1px solid #e3e6ee; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<p role="status" style="margin: 0; flex: 1 1 240px; font-size: 14px; font-weight: 700; color: #b00020">{{surveyMsg}}</p>
+<button type="button" onClick="{{closeSurvey}}" style="min-height: 46px; padding: 0 20px; background: #ffffff; color: #434a59; border: 2px solid #c9cedb; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">Cancel</button>
+<button type="button" onClick="{{submitSurvey}}" disabled="{{busy}}" aria-busy="{{busy}}" style="min-height: 46px; padding: 0 24px; background: #1A31B7; color: #ffffff; border: 2px solid #1A31B7; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">{{submitText}}</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{modalOpen}}">
+<div style="position: fixed; inset: 0; z-index: 30; background: rgba(16, 22, 48, 0.5); display: flex; align-items: center; justify-content: center; padding: 20px">
+<div role="dialog" aria-modal="true" aria-labelledby="mt" style="width: 100%; max-width: 420px; box-sizing: border-box; background: #ffffff; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<h2 id="mt" style="margin: 0; font-size: 19px; font-weight: 800; color: #1A31B7">{{modalTitle}}</h2>
+<p style="margin: 0; color: #434a59">{{modalBody}}</p>
+<sc-if value="{{modalCert}}"><div style="display: flex; align-items: center; gap: 12px; margin-top: 4px; padding: 12px 14px; background: #eef0fb; border-radius: 9px"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#1A31B7" stroke-width="2" stroke-linejoin="round" style="flex: none"><path d="M7 3h11l6 6v18H7z"></path><path d="M18 3v6h6"></path><circle cx="15" cy="17" r="4"></circle><path d="M12.5 20v5l2.500-1.500 2.500 1.500v-5"></path></svg><strong style="min-width: 0; overflow-wrap: anywhere; font-size: 15px">{{modalFile}}</strong></div></sc-if>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 10px"><button type="button" onClick="{{modalOk}}" style="min-height: 44px; padding: 0 18px; background: {{okBg}}; color: {{okFg}}; border: 1.5px solid {{okLine}}; border-radius: 9px; font: inherit; font-weight: 800; cursor: pointer">{{modalOkText}}</button><sc-if value="{{modalCert}}"><a href="{{modalCert}}" target="_blank" rel="noopener" style="min-height: 44px; box-sizing: border-box; padding: 0 18px; display: inline-flex; align-items: center; background: #1A31B7; color: #ffffff; border-radius: 9px; font-weight: 800; text-decoration: none">Download certificate</a></sc-if></div>
+</div>
+</div>
+</sc-if>
+</div>
